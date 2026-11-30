@@ -43,6 +43,15 @@
     },
     {
       "@type": "MobileApplication",
+      "name": "FlyingSalem",
+      "url": "https://destructiveaigurus.com/flyingsalem/",
+      "operatingSystem": "Android, iOS",
+      "applicationCategory": "GameApplication",
+      "description": "Fly over the real Salem and the towns around it: real ground, real shoreline, real streets, with the historic places sitting where they sit in life.",
+      "publisher": {"@id": "https://destructiveaigurus.com/#org"}
+    },
+    {
+      "@type": "MobileApplication",
       "name": "Katrina's Mystic Visitors Guide",
       "url": "https://destructiveaigurus.com/katrina/",
       "operatingSystem": "Android, iOS",
@@ -57,15 +66,6 @@
       "operatingSystem": "Android, iOS",
       "applicationCategory": "EducationalApplication",
       "description": "A full tarot deck drawn from what actually happened here in 1692: the neighbours, the testimony, the paperwork.",
-      "publisher": {"@id": "https://destructiveaigurus.com/#org"}
-    },
-    {
-      "@type": "MobileApplication",
-      "name": "FlyingSalem",
-      "url": "https://destructiveaigurus.com/flyingsalem/",
-      "operatingSystem": "Android, iOS",
-      "applicationCategory": "GameApplication",
-      "description": "Fly over the real Salem and the towns around it: real ground, real shoreline, real streets, with the historic places sitting where they sit in life.",
       "publisher": {"@id": "https://destructiveaigurus.com/#org"}
     }
   ]
@@ -204,9 +204,9 @@
   <!-- ROWS 2–6 : nav -->
   <nav class="cell nav" aria-label="Topics">
     <div class="group mono">Products</div>
+    <button data-topic="flying">FlyingSalem</button>
     <button data-topic="katrina">Katrina</button>
     <button data-topic="tarot">Qabalah 1692</button>
-    <button data-topic="flying">FlyingSalem</button>
     <button data-topic="salemb2b">Salem B2B Solutions</button>
     <div class="group mono">Practice</div>
     <button data-topic="enterprise">Enterprise Solutions</button>
@@ -220,15 +220,26 @@
       <h2>Small apps about Salem. Serious work underneath.</h2>
       <p>We are a small Massachusetts company. We make friendly apps about Salem for your phone, and we bring the same habits to enterprise work: keep your data on your own hardware, use AI where it actually helps, and never be used by it.</p>
       <div class="tiles">
+        <button class="tile" data-topic="flying"><img src="assets/flyingsalem/derby-wharf-place-names.webp" alt="In flight over Derby Wharf and the harbour, place names shown"><div><b>FlyingSalem</b><span>Fly over the real town</span></div></button>
         <button class="tile" data-topic="katrina"><img class="tile-tall" src="/lma/katrina-hero.jpg" alt="Katrina, the guide&rsquo;s cat, in Salem"><div><b>Katrina's Mystic Visitors Guide</b><span>A guide to all of Salem</span></div></button>
         <button class="tile" data-topic="tarot"><img class="tile-card" src="assets/tarot/the-fool.webp" alt="The Fool, a card from the deck"><div><b>Qabalah 1692</b><span>Salem, one card at a time</span></div></button>
-        <button class="tile" data-topic="flying"><img src="assets/flyingsalem/derby-wharf-place-names.webp" alt="In flight over Derby Wharf and the harbour, place names shown"><div><b>FlyingSalem</b><span>Fly over the real town</span></div></button>
       </div>
     </section>
 
     <section data-panel="dagapps" hidden>
       <h2>Small apps about Salem.</h2>
       <div class="apps">
+        <article class="app">
+          <button class="pic" data-topic="flying"><img src="assets/flyingsalem/derby-wharf-place-names.webp" alt="In flight over Derby Wharf and the harbour, place names shown"></button>
+          <div class="body">
+            <h3>FlyingSalem</h3>
+            <p class="tagline">Fly over the real town</p>
+            <p class="free"><b>Free Download</b>, Fly around Salem</p>
+            <p class="sub">For iPhone and Android &middot; on Google Play and the App Store</p>
+            <p><a class="get" href="https://play.google.com/store/apps/details?id=com.destructiveaigurus.flyingsalem" target="_blank" rel="noopener">Get it on Google Play &rarr;</a></p>
+            <p><a class="get" href="https://apps.apple.com/us/app/flyingsalem/id6818683473" target="_blank" rel="noopener">Download on the App Store &rarr;</a></p>
+          </div>
+        </article>
         <article class="app">
           <button class="pic" data-topic="katrina"><img class="tile-tall" src="/lma/katrina-hero.jpg" alt="Katrina, the guide&rsquo;s cat, in Salem"></button>
           <div class="body">
@@ -247,17 +258,6 @@
             <p class="sub">For iPhone and Android &middot; on Google Play and the App Store</p>
             <p><a class="get" href="https://play.google.com/store/apps/details?id=com.destructiveaigurus.tarot" target="_blank" rel="noopener">Get it on Google Play &rarr;</a></p>
             <p><a class="get" href="https://apps.apple.com/us/app/qabalah-1692/id6818682140" target="_blank" rel="noopener">Download on the App Store &rarr;</a></p>
-          </div>
-        </article>
-        <article class="app">
-          <button class="pic" data-topic="flying"><img src="assets/flyingsalem/derby-wharf-place-names.webp" alt="In flight over Derby Wharf and the harbour, place names shown"></button>
-          <div class="body">
-            <h3>FlyingSalem</h3>
-            <p class="tagline">Fly over the real town</p>
-            <p class="free"><b>Free Download</b>, Fly around Salem</p>
-            <p class="sub">For iPhone and Android &middot; on Google Play and the App Store</p>
-            <p><a class="get" href="https://play.google.com/store/apps/details?id=com.destructiveaigurus.flyingsalem" target="_blank" rel="noopener">Get it on Google Play &rarr;</a></p>
-            <p><a class="get" href="https://apps.apple.com/us/app/flyingsalem/id6818683473" target="_blank" rel="noopener">Download on the App Store &rarr;</a></p>
           </div>
         </article>
       </div>
