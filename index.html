@@ -193,6 +193,96 @@
     .shotrow{grid-template-columns:repeat(4,1fr)}
     .shotrow.n5{grid-template-columns:repeat(3,1fr)}
   }
+  .ownit{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;background:var(--blue);color:#04060c;border-radius:6px;padding:14px 20px 15px;margin:4px 0 0}
+  .ownit b{display:block;font-family:"Syne","DM Sans",system-ui,sans-serif;font-size:24px;line-height:1.2;margin:0 0 3px}
+  .ownit span{font-weight:500}
+  .ownit:hover{background:#5b9bff}
+  .ownit:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  /* Enterprise Solutions: the same job, rented and reinvented (S124) */
+  .panel .ent-lead{font-size:19px;line-height:1.5;max-width:62ch;margin:0 0 22px}
+  .jobs{display:flex;flex-wrap:wrap;gap:0 26px;border-bottom:1px solid var(--line);margin:0 0 18px}
+  .jobs button{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 0 11px;margin-bottom:-1px;color:var(--muted);font-size:17px;border-bottom:3px solid transparent}
+  .jobs button:hover{color:var(--text)}
+  .jobs button[aria-pressed="true"]{color:var(--text);font-weight:600;border-bottom-color:var(--blue)}
+  .jobs button:focus-visible,.decide button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+  .same{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:34px;align-items:start;margin:0 0 10px}
+  .same h3{margin:0 0 10px;font-size:18px}
+  .rent h3{color:var(--muted)}
+  .form{border:1px solid #2a2a36;background:#101016;border-radius:3px;padding:0 12px 12px;color:#7d7d8c;font-size:11.5px;line-height:1.3}
+  .form .tabs{display:flex;flex-wrap:wrap;gap:0 12px;border-bottom:1px solid #2a2a36;margin:0 -12px 10px;padding:8px 12px}
+  .form .tabs i{font-style:normal}
+  .form .tabs i:first-child{color:#b4b4c0}
+  .form .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+  .form .grid span{display:block}
+  .form .grid span::after{content:'';display:block;height:18px;margin-top:3px;border:1px solid #2a2a36;background:#0a0a0e}
+  .panel .rent p{font-size:15px;color:var(--muted);margin:12px 0 0}
+  .local{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;background:var(--blue);color:#04060c;margin:0 0 24px;padding:16px 22px 17px;border-radius:6px}
+  .panel .local p{font-size:16.5px;line-height:1.42;font-weight:500;margin:0;max-width:none}
+  .panel .local b{display:block;font-family:"Syne","DM Sans",system-ui,sans-serif;font-size:23px;line-height:1.2;margin:0 0 5px}
+  .panel p.never{font-family:"Syne","DM Sans",system-ui,sans-serif;font-weight:700;font-size:25px;line-height:1.3;letter-spacing:-.01em;color:#93c5fd;max-width:36em;margin:0 0 20px}
+  .own{border:2px solid var(--blue);border-radius:8px;padding:16px 22px 0;overflow:hidden}
+  .own h3{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px}
+  .own h3 span{color:#93c5fd}
+  .panel .own p.stays{background:rgba(59,130,246,.20);margin:14px -22px 0;padding:10px 22px 11px;font-weight:600;max-width:none}
+  .swap tr.key td:last-child{font-weight:600;color:#93c5fd}
+  .jobs span{padding:10px 0 11px;font-size:17px}
+  .story{margin:0 0 26px}
+  .story h3{margin:0 0 6px;font-size:18px;color:var(--blue)}
+  .panel .story p{font-family:"Syne","DM Sans",system-ui,sans-serif;font-weight:700;font-size:25px;line-height:1.3;letter-spacing:-.01em;margin:0;max-width:40em;min-height:2.6em}
+  .own .ask{font-weight:600}
+  .own dl{margin:0;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:14px 14px}
+  .own dt{color:var(--blue);font-weight:600}
+  .own dd{margin:0}
+  .own ul{margin:0;padding:0;list-style:none}
+  .own li{margin:0 0 5px}
+  .decide button{all:unset;box-sizing:border-box;cursor:pointer;padding:8px 18px;border-radius:6px;font-weight:600;margin:0 8px 0 0;border:1px solid var(--blue)}
+  .decide button:first-child{background:var(--blue);color:#05060a}
+  .decide button:hover{border-color:#93c5fd}
+  .panel .decide p{font-size:16px;margin:10px 0 0;min-height:1.6em}
+  .panel p.drawn{font-size:14px;color:var(--muted);margin:22px 0 38px}
+  .ent h3.big{font-size:23px;line-height:1.2;margin:0 0 12px}
+  .swap{border-collapse:collapse;width:100%;max-width:980px;margin:0 0 36px;font-size:16.5px;line-height:1.45}
+  .swap th,.swap td{text-align:left;vertical-align:top;padding:11px 22px 11px 0;border-bottom:1px solid var(--line);font-weight:400}
+  .swap thead th{color:var(--muted);font-size:15px;padding-top:0}
+  .swap tbody th{width:22%;font-weight:600}
+  .swap td:nth-child(2){width:35%;color:var(--muted)}
+  .start{counter-reset:s;list-style:none;margin:0 0 34px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:980px}
+  .start li{counter-increment:s;font-size:16px;color:#b9b9c6}
+  .start li b{display:block;color:var(--text);font-size:17px;margin:0 0 4px}
+  .start li b::before{content:counter(s) ". ";color:var(--blue)}
+  .ent .ben{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:0 34px;margin:0 0 36px;max-width:980px}
+  .ent .ben dt,.ent .ben dd{border-top:1px solid var(--line);padding:15px 0 16px;margin:0}
+  .ent .ben dt{font-weight:600;font-size:18px;line-height:1.35}
+  .panel .ent .ben p,.ent .ben p{font-size:16.5px;margin:0 0 6px;color:#b9b9c6}
+  .ent .ben p.prac{color:var(--text);margin:0}
+  .ent .ben p.prac b{color:#93c5fd;font-weight:600}
+  .jobs .jump{color:#93c5fd}
+  .intent{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:30px;align-items:start;margin:0 0 4px}
+  .intent h3{margin:0 0 10px;font-size:18px}
+  .intent>div+div{border-left:2px solid var(--blue);padding-left:22px;min-height:100%}
+  .says button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:9px 12px;margin:0 0 6px;border-radius:6px;color:#b9b9c6;line-height:1.4}
+  .says button:hover{color:var(--text)}
+  .says button[aria-pressed="true"]{background:rgba(59,130,246,.18);color:var(--text);font-weight:600}
+  .says button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .panel .intent .line{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:21px;line-height:1.35;color:#93c5fd;margin:0;overflow-wrap:anywhere}
+  .panel .intent .does{font-size:18px;line-height:1.45;margin:0}
+  .ent .stay{border-top:1px solid var(--line);margin-top:26px;padding-top:18px}
+  @media (prefers-reduced-motion:no-preference){.own.turn dl>*{animation:entin .3s both}.own.turn dt:nth-of-type(2),.own.turn dd:nth-of-type(2){animation-delay:.14s}.own.turn dt:nth-of-type(3),.own.turn dd:nth-of-type(3){animation-delay:.28s}.own.turn dt:nth-of-type(4),.own.turn dd:nth-of-type(4){animation-delay:.42s}@keyframes entin{from{opacity:0}}}
+  @media (max-width:980px){.intent{grid-template-columns:1fr;gap:18px}.intent>div+div{padding-left:16px}.same{grid-template-columns:1fr;gap:24px}.own{order:-1}}
+  @media (max-width:820px){
+    .panel .ent-lead{font-size:17px}
+    .jobs{gap:0 18px}.jobs button{font-size:16px;padding:8px 0 9px}
+    .jobs span{flex-basis:100%;padding-bottom:0;font-size:16px}.panel .story p{font-size:21px;min-height:0}.local{grid-template-columns:1fr;gap:14px;padding:13px 16px 14px}.panel .local p{font-size:16px}.panel .local b{font-size:21px}.panel p.never{font-size:21px}.own{padding:14px 16px 0}.panel .own p.stays{margin:8px -16px 0;padding-left:16px}
+    .own dl{grid-template-columns:1fr;gap:4px}.own dd{margin:0 0 12px}
+    .start{grid-template-columns:1fr;gap:16px}
+    .ent .ben{grid-template-columns:1fr}.ent .ben dt{padding:15px 0 4px}.ent .ben dd{border:0;padding:0 0 15px}
+    .swap,.swap tbody,.swap tr,.swap td,.swap tbody th{display:block;width:auto!important}
+    .swap thead{position:absolute;left:-9999px}
+    .swap tr{border-bottom:1px solid var(--line);padding:12px 0}
+    .swap tbody th,.swap td{border:0;padding:2px 0}
+    .swap td::before{content:attr(data-w) ": ";color:var(--muted)}
+    .swap td:last-child::before{color:var(--blue)}
+  }
 </style>
 </head>
 <body>
@@ -204,22 +294,23 @@
 
   <!-- ROWS 2–6 : nav -->
   <nav class="cell nav" aria-label="Topics">
+    <div class="group mono">Practice</div>
+    <button data-topic="enterprise">Enterprise Solutions</button>
+    <button data-topic="custom">Custom Business Solutions</button>
     <div class="group mono">Products</div>
     <button data-topic="flying">FlyingSalem &middot; Free</button>
     <button data-topic="katrina">Katrina</button>
     <button data-topic="tarot">Qabalah 1692</button>
     <button data-topic="salemb2b">Salem B2B Solutions</button>
-    <div class="group mono">Practice</div>
-    <button data-topic="enterprise">Enterprise Solutions</button>
-    <button data-topic="custom">Custom Business Solutions</button>
   </nav>
 
   <!-- ROWS 2–6 : content panel -->
   <main class="cell panel" id="panel">
 
     <section data-panel="intro">
-      <h2>Small apps about Salem. Serious work underneath.</h2>
-      <p>We are a small Massachusetts company. We make friendly apps about Salem for your phone, and we bring the same habits to enterprise work: keep your data on your own hardware, use AI where it actually helps, and never be used by it.</p>
+      <h2>Software you own, and small apps about Salem.</h2>
+      <p>We are a small Massachusetts company. We rebuild the software companies rent as software they own, with AI that runs on their own machines. We also make friendly apps about Salem for your phone.</p>
+      <button class="ownit" data-topic="enterprise"><b>What if you owned the software you rent?</b><span>All your data is kept local. No external AI sees your IP or PI.</span></button>
       <div class="tiles">
         <button class="tile" data-topic="flying"><img src="assets/flyingsalem/derby-wharf-place-names.webp" alt="In flight over Derby Wharf and the harbour, place names shown"><div><b>FlyingSalem</b><span><em class="free">Free Download</em>, Fly around Salem</span></div></button>
         <button class="tile" data-topic="katrina"><img class="tile-tall" src="/lma/katrina-hero.jpg" alt="Katrina, the guide&rsquo;s cat, in Salem"><div><b>Katrina's Mystic Visitors Guide</b><span>A guide to all of Salem</span></div></button>
@@ -482,12 +573,107 @@
       <p class="small">To confirm or change your listing, see <a href="/katrina/businesses/">Salem businesses in Katrina&rsquo;s guide</a>. We are an independent Massachusetts company; we speak only for ourselves.</p>
     </section>
 
-    <section data-panel="enterprise" hidden>
-      <h2>Enterprise Solutions</h2>
-      <p class="sub">For the platforms you already run</p>
-      <p>Large enterprises run their business on platforms like Salesforce. We help them get more from what they already own: sharper architecture, lower running cost, and local AI for the work that never needed to leave the building. We don't replace your platforms. We free them.</p>
+    <section data-panel="enterprise" class="ent" hidden>
+      <h2>What if you owned the software you rent?</h2>
+      <p class="sub">Enterprise Solutions: software as a service, reinvented with local AI</p>
+      <p class="ent-lead"><b>Here is an example.</b> It starts with a user story: one thing a person at your company needs to get done. Then we show you how to do it locally, with AI running on your own machines.</p>
+      <div class="local">
+        <p><b>All your data is kept local.</b> The records, the AI and its answers stay on your own server. Nothing goes out unless you approve it.</p>
+        <p><b>No external AI sees your IP or PI.</b> Your intellectual property and personal information are never exposed to an outside AI.</p>
+      </div>
+
+      <div class="jobs" role="group" aria-label="Pick a user story">
+        <span>Pick a user story:</span>
+        <button type="button" data-job="0" aria-pressed="true">Sales</button>
+        <button type="button" data-job="1" aria-pressed="false">Support</button>
+        <button type="button" data-job="2" aria-pressed="false">Contracts</button>
+        <button type="button" data-job="3" aria-pressed="false">Reports</button>
+        <button type="button" class="jump" id="ent-jump">Your own small AI</button>
+      </div>
+      <div class="story" aria-live="polite"><h3>The user story</h3><p id="ent-story"></p></div>
+      <div class="same">
+        <div class="rent">
+          <h3>Today, in software you rent</h3>
+          <div class="form" aria-hidden="true"><div class="tabs" id="ent-tabs"></div><div class="grid" id="ent-fields"></div></div>
+          <p id="ent-today"></p>
+        </div>
+        <div class="own" id="ent-own" aria-live="polite">
+          <h3>How to do it locally <span>On your own server</span></h3>
+          <dl>
+            <dt>You ask</dt><dd class="ask" id="ent-ask"></dd>
+            <dt>The AI reads</dt><dd><span id="ent-reads"></span></dd>
+            <dt>It prepares</dt><dd><ul id="ent-makes"></ul></dd>
+            <dt>You decide</dt><dd class="decide"><button type="button" data-say="yes">Approve</button><button type="button" data-say="no">Change it</button><p id="ent-said"></p></dd>
+          </dl>
+          <p class="stays">Your data stays here.</p>
+        </div>
+      </div>
+      <p class="drawn">The people and records in these examples are made up. Yours would start from your own user stories.</p>
+
+      <h3 class="big" id="small-ai">Another use case: a small AI of your own</h3>
+      <p>Not every job needs a big AI. For Katrina&rsquo;s Mystic Visitors Guide we trained a small one ourselves, on our own computer. Its whole job is to work out what you want. You say it your way, the AI picks the intent, and the app does it. It is about the size of one phone photo, and it runs inside the phone with no internet.</p>
+      <div class="jobs" role="group" aria-label="Choose the showcase">
+        <button type="button" data-show="0" aria-pressed="true">In Katrina&rsquo;s app, for real</button>
+        <button type="button" data-show="1" aria-pressed="false">In your business, an example</button>
+      </div>
+      <div class="story" aria-live="polite"><h3>The user story</h3><p id="int-story"></p></div>
+      <div class="intent">
+        <div><h3>You say</h3><div class="says" id="int-says"></div></div>
+        <div aria-live="polite"><h3>The small AI picks the intent</h3><p class="line" id="int-line"></p></div>
+        <div aria-live="polite"><h3 id="int-who"></h3><p class="does" id="int-does"></p></div>
+      </div>
+      <p class="drawn" id="int-note"></p>
+      <dl class="ben">
+        <dt>It picks from a list</dt><dd><p>It does not write answers, so it cannot make up a fact. It chooses from the things your software can do. It can still misunderstand someone, so when nothing fits it says &ldquo;none&rdquo;, and the software asks what they meant.</p></dd>
+        <dt>It speaks your people&rsquo;s language</dt><dd><p>We train it on the way your people really talk: nicknames, part names, shorthand. Nobody has to learn the menus.</p></dd>
+        <dt>Your software stays in charge</dt><dd><p>The AI only says what was asked for. Your software decides who is allowed, what the rules are and what happens next, as it does today.</p></dd>
+        <dt>It runs almost anywhere</dt><dd><p>A phone, a handheld scanner or an older computer is enough. It needs no graphics card and no connection.</p></dd>
+        <dt>Nothing is exposed</dt><dd><p>It is trained in-house and it runs in-house. No external AI sees what your people ask.</p></dd>
+      </dl>
+
+      <h3 class="big">What changes when it is yours</h3>
+      <p class="never">You never expose your intellectual property (IP) or personal information (PI) to any external AI.</p>
+      <table class="swap">
+        <thead><tr><th></th><th scope="col">Rented</th><th scope="col">Yours</th></tr></thead>
+        <tbody>
+          <tr class="key"><th scope="row">Your data</th><td data-w="Rented">In someone else&rsquo;s cloud</td><td data-w="Yours">All of it kept local, on your own server</td></tr>
+          <tr class="key"><th scope="row">Your IP and PI</th><td data-w="Rented">Can be sent to an outside AI</td><td data-w="Yours">Never exposed to any external AI</td></tr>
+          <tr><th scope="row">The AI</th><td data-w="Rented">An extra, often charged by use</td><td data-w="Yours">Part of the system, with no meter on each question</td></tr>
+          <tr><th scope="row">The screens</th><td data-w="Rented">Made to fit every company</td><td data-w="Yours">Made to fit how your people work</td></tr>
+          <tr><th scope="row">Getting at your data</th><td data-w="Rented">You export it from the service</td><td data-w="Yours">It is your database, and you can open it without us</td></tr>
+          <tr><th scope="row">If you stop paying</th><td data-w="Rented">The service stops</td><td data-w="Yours">The system keeps running</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="big">The benefits, in detail</h3>
+      <dl class="ben">
+        <dt>Your data stays with you</dt><dd><p>Customer records, contracts, payroll and email stay on your own server. The AI comes to the data, so the data does not travel to the AI.</p><p class="prac"><b>In practice:</b> There is one place to protect, and one place to point to when a customer or an auditor asks where their information is.</p></dd>
+        <dt>Your IP and PI are never exposed to an external AI</dt><dd><p>Your intellectual property is what makes you different: designs, pricing, source code, methods. Personal information is what people trusted you with: names, addresses, health and payment details. Give either one to an outside AI and you depend on that company’s terms about what it keeps and what it learns from. With local AI there is no outside AI company in the picture.</p><p class="prac"><b>In practice:</b> Your people can use AI on the real records, not on cleaned-up samples.</p></dd>
+        <dt>The cost stops growing with use</dt><dd><p>Rented software is usually priced by the person, and its AI is often charged by use. Your own system costs the server, the power and the upkeep. Those are real costs, and you know them in advance.</p><p class="prac"><b>In practice:</b> Everyone who needs it can use it, including the warehouse and the part-timers.</p></dd>
+        <dt>Your people get their time back</dt><dd><p>Nobody copies a name from one screen to another, hunts for the last version or fills in boxes so a report will work. The AI reads, finds and drafts. A person checks.</p><p class="prac"><b>In practice:</b> The quote goes out while the customer is still on the phone.</p></dd>
+        <dt>You stay in control</dt><dd><p>Nothing is sent or changed until a person approves it. The system keeps a record of what the AI read, what it prepared and who said yes.</p><p class="prac"><b>In practice:</b> When someone asks “who decided that?”, you can show them.</p></dd>
+        <dt>It fits how you work</dt><dd><p>It is built from your own user stories, in your own words, with only the steps you need. When your work changes, the system changes with it. You do not wait for a software company’s next release.</p><p class="prac"><b>In practice:</b> New people learn your way of working, not a product’s menus.</p></dd>
+        <dt>One question can cross the whole company</dt><dd><p>Rented services each hold a piece: sales here, support there, contracts somewhere else. When the records are together on your own server, one question can use all of them.</p><p class="prac"><b>In practice:</b> “Is the school’s boiler still under warranty, and who signed the contract?” gets one answer.</p></dd>
+        <dt>Nobody can take it away</dt><dd><p>A price rise, a product that gets discontinued or an outage at another company does not stop your work. The system and its database are yours, and they run in your building even when the internet is down.</p><p class="prac"><b>In practice:</b> You plan around your own business, not around someone else’s renewal date.</p></dd>
+      </dl>
+
+      <h3 class="big">What it asks of you</h3>
+      <p>A server in your building or in a room you control, someone to look after it, and time from the people whose work it is. Some jobs are better left rented, and we will tell you which.</p>
+
+      <h3 class="big" style="margin-top:34px">How we would start</h3>
+      <ol class="start">
+        <li><b>Pick one user story</b>Choose something your people do every day in software you rent.</li>
+        <li><b>We build it beside what you have</b>It works on a copy of your records, so nothing you rely on is touched.</li>
+        <li><b>You compare, then choose</b>Switch over, keep both, or stop there. If it is better, we move on to the next story.</li>
+      </ol>
+
+      <h3 class="big">Who you would work with</h3>
       <p class="small">Behind it is four decades of enterprise architecture, including fifteen years with Pegasystems &mdash; more than ten of them as performance manager, running all of its performance teams &mdash; on systems serving hundreds of thousands of users.</p>
-      <div class="links"><a href="/dashboard.html#services">The services</a><a href="/solutions.html">The use-case explorer</a><a href="/services/why-we-can.html">Why we can do this</a></div>
+      <p>Tell us which software you would replace first: <!--email_off--><a href="mailto:contact@destructiveaigurus.com?subject=Software%20we%20rent">contact@destructiveaigurus.com</a><!--email_on--></p>
+
+      <div class="stay">
+        <div class="links"><a href="/dashboard.html#services">The services</a><a href="/solutions.html">User stories by department</a><a href="/services/details/local-ai.html">How local AI works</a><a href="/services/why-we-can.html">Why we can do this</a></div>
+      </div>
     </section>
 
     <section data-panel="custom" hidden>
@@ -495,6 +681,7 @@
       <p class="sub">Built for you, run on your hardware</p>
       <p>Not every problem is an enterprise problem. We build what a business actually needs: private AI on your own machines, maps and location tools from public data, and applications for phones and desktops.</p>
       <p class="small">Tell us the problem. We will tell you honestly whether it needs AI at all.</p>
+      <div class="links"><a href="/solutions.html">User stories by department</a><a href="/private-gis.html">Private GIS: own your maps</a><a href="/services/details/local-ai.html">How local AI works</a></div>
     </section>
 
     <section data-panel="contact" hidden>
@@ -518,13 +705,13 @@
 </div>
 <script>
   const strips = {
-    intro:      '<b>Start with a project on the left.</b> The apps are arriving on Google Play and the App Store, each one as it is ready. The practice is what we did for large enterprises for a long time before that.',
-    dagapps:    '<b>Small apps about Salem.</b> The apps are arriving on Google Play and the App Store, each one as it is ready.',
+    intro:      '<b>Start on the left.</b> The practice rebuilds the software you rent as software you own. The apps are on Google Play and the App Store.',
+    dagapps:    '<b>Small apps about Salem.</b> All three are on Google Play and the App Store.',
     katrina:    '<b>Katrina.</b> Salem is more than one street and more than one story. This is the guide to the whole town.',
     tarot:      '<b>Qabalah 1692.</b> Every card is a way you might have been in 1692: the accused, the neighbour who repeated the rumour, the magistrate who wrote it down.',
     flying:     '<b>FlyingSalem.</b> Anything that varies across a map can become ground you fly over. Salem is the first one.',
     salemb2b:   '<b>Salem B2B Solutions.</b> If we have got your business wrong, or left it out, this is the door. Say so and we will fix it.',
-    enterprise: '<b>Enterprise Solutions.</b> Augment, don\'t replace. The platform stays at the center; the cost comes down.',
+    enterprise: '<b>Enterprise Solutions.</b> The software you rent, rebuilt as software you own. The AI is local, and so is all your data.',
     custom:     '<b>Custom Business Solutions.</b> Small teams, real problems, software that runs where you are.',
     contact:    '<b>Contact us.</b> Email is the whole front door.'
   };
@@ -533,7 +720,7 @@
     if(!strips[topic]) topic = 'intro';
     document.querySelectorAll('[data-panel]').forEach(s => s.hidden = s.dataset.panel !== topic);
     document.querySelector('.frame').classList.toggle('solo', topic === 'dagapps');
-    buttons.forEach(b => { if(b.tagName === 'BUTTON' && !b.closest('.tiles')) b.setAttribute('aria-current', b.dataset.topic === topic ? 'true' : 'false'); });
+    buttons.forEach(b => { if(b.tagName === 'BUTTON' && !b.closest('.tiles') && !b.matches('.ownit')) b.setAttribute('aria-current', b.dataset.topic === topic ? 'true' : 'false'); });
     document.getElementById('strip').innerHTML = strips[topic];
     if(fromClick && window.matchMedia('(max-width:820px)').matches) document.getElementById('panel').scrollIntoView({block:'start'});
   }
@@ -543,6 +730,64 @@
   const alias = {flyingsalem: 'flying', qabalah: 'tarot', 'qabalah-1692': 'tarot'}, showPanel = show; show = (t, fromClick) => showPanel(alias[t] || t, fromClick);
   show((location.hash||'').slice(1).toLowerCase() || 'intro');
   window.addEventListener('hashchange', () => { const t = (location.hash||'').slice(1).toLowerCase() || 'intro'; if (strips[alias[t] || t]) show(t); });
+  /* Enterprise Solutions: one job, rented and reinvented (S124) */
+  (() => {
+    const jobs = [
+      {tabs:['Account','Contacts','Opportunities','Quotes','Activity','Files'], fields:['Account name *','Contact *','Opportunity *','Stage *','Close date *','Amount','Probability','Lead source *','Next step','Owner *','Price book','Discount code'],
+       story:'As a salesperson, I want to quote a repeat order while the customer is still on the phone, so I don’t lose the sale.',
+       today:'Open the account, then the contact, then the opportunity. Fill in each one. Build the quote on another screen, and set your own reminder.',
+       ask:'“The boatyard called. They want forty more by March, at the same discount as last time.”',
+       reads:'The boatyard’s past orders, the discount on file and what is in stock.',
+       makes:['A quote for forty, on last time’s terms','The customer record, brought up to date','A reminder to call them on Thursday'],
+       yes:'Approved. The quote goes out, and the record shows who approved it.', no:'Say what to change: “Make it fifty, and deliver in April.” It drafts the quote again.'},
+      {tabs:['Ticket','Customer','Assets','Knowledge','Parts','History'], fields:['Ticket type *','Priority *','Category *','Sub-category *','Asset number *','Assigned group *','Assignee','Status *','Reply template','Parts needed','Resolution code *','Time spent *'],
+       story:'As a support technician, I want to see what we tried the last time, so I can fix it on this visit.',
+       today:'Read the ticket. Search for the older ones. Look for the manual. Choose a template, rewrite it, then fill in the codes so you can close it.',
+       ask:'“The school’s boiler is out again. What did we do the last two times?”',
+       reads:'The school’s earlier tickets, the repair notes and the service manual.',
+       makes:['What failed each time, with the notes beside it','The repair the manual gives, with its page','A reply to the school and a parts order, both waiting for you'],
+       yes:'Approved. The reply is sent and the part is ordered.', no:'Say what to change: “Send Maria, she knows that boiler.” It updates the reply.'},
+      {tabs:['Contract','Parties','Clauses','Approvals','Versions','Alerts'], fields:['Contract ID *','Supplier *','Contract type *','Start date *','End date *','Renewal type *','Notice period','Approver 1 *','Approver 2','Department *','Risk rating *','Upload version *'],
+       story:'As an office manager, I want to know which contracts renew soon and what changed in them, so nothing renews by surprise.',
+       today:'Filter by end date and hope someone entered it. Open each file, compare it with last year’s by eye, and keep your own list.',
+       ask:'“Which supplier contracts renew before summer, and what changed in them?”',
+       reads:'Every supplier contract and last year’s version of each.',
+       makes:['The renewals, in date order, with the notice deadline','Each changed clause next to the old one, with its page','A notice letter for any you want to leave'],
+       yes:'Approved. The dates go on your calendar and the letter is ready to sign.', no:'Say what to change: “Leave out the cleaning contract.” It updates the list.'},
+      {tabs:['Reports','Dashboards','Data sets','Filters','Schedules','Export'], fields:['Report type *','Data source *','Date range *','Group by *','Then by','Filter 1','Filter 2','Measure *','Chart type *','Sort order','Share with','Schedule'],
+       story:'As a finance manager, I want to know why a month came up short, so I can fix it before the next one.',
+       today:'Pick a data source and a chart. Export three reports to a spreadsheet, line them up yourself, and still have to work out why.',
+       ask:'“Why were we short in October?”',
+       reads:'October’s orders, payroll and bills, and the months before.',
+       makes:['A one-page answer in plain words','The entries behind every figure, one click away','What it could not work out, and who would know'],
+       yes:'Approved. The page is saved with the records it came from.', no:'Say what to change: “Compare it with last October.” It works it out again.'}
+    ];
+    const $ = id => document.getElementById('ent-' + id), list = (tag, a) => a.map(x => `<${tag}>${x}</${tag}>`).join(''), tabs = document.querySelectorAll('.jobs [data-job]'); let j = 0;
+    const pick = n => {
+      const d = jobs[j = n]; tabs.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+      $('tabs').innerHTML = list('i', d.tabs); $('fields').innerHTML = list('span', d.fields); $('today').textContent = d.today;
+      $('story').textContent = d.story; $('ask').textContent = d.ask; $('reads').textContent = d.reads; $('makes').innerHTML = list('li', d.makes); $('said').textContent = 'Nothing is sent or changed until you say so.';
+      $('own').classList.remove('turn'); void $('own').offsetWidth; $('own').classList.add('turn');
+    };
+    tabs.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+    document.querySelectorAll('.decide button').forEach(b => b.addEventListener('click', () => $('said').textContent = jobs[j][b.dataset.say]));
+    pick(0);
+  })();
+  /* the small AI: words to one intent. Katrina's lines are the released model's own recorded results (LMA_TinyAI v0.6.4 reference-lines.tsv) */
+  (() => {
+    const shows = [
+      {story:'As a visitor, I want to say what I need in my own words, so I don’t have to learn the app.', who:'The app does it', note:'These are real results from the AI in the app. Place, date and setting come out as part of the intent.',
+       says:[['Where can I find a bathroom?','find bathroom','It finds bathrooms and shows how far each one is.'],['Make the map 3D','do tilt_3d on','The map tilts.'],['What happened on September 22, 1692?','oracle september 22 1692','The Oracle opens at that day.'],['Walk me to all the badges I still need','tour badges','It builds a walk past the ones you are missing.'],['Can you order me a pizza?','none','The app can’t do that, so it asks what you would like instead.']]},
+      {story:'As a warehouse worker, I want to say what I need while my hands are full, so I don’t have to stop and type.', who:'Your software does it', note:'An example drawn for this page. Yours would be trained on your own words and connected to your own software.',
+       says:[['Forty pumps just came in, bay three','stock add pump 40 bay 3','The stock entry is filled in. You check it and save.'],['Has the boatyard’s order gone out?','order status boatyard','The order opens at its delivery status.'],['Put two more people on Thursday','schedule add 2 thursday','The schedule opens with the change ready to approve.'],['Show me the safety sheet for the solvent','open safety_sheet solvent','The sheet opens, from your own files.'],['Give everybody a raise','none','The warehouse system can’t do that, so it asks what you meant.']]}
+    ];
+    const $ = id => document.getElementById('int-' + id), tabs = document.querySelectorAll('[data-show]'); let s = 0;
+    const say = n => { const d = shows[s].says[n]; $('says').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === n)); $('line').textContent = d[1]; $('does').textContent = d[2]; };
+    const pick = n => { const d = shows[s = n]; tabs.forEach((b, i) => b.setAttribute('aria-pressed', i === n)); $('story').textContent = d.story; $('who').textContent = d.who; $('note').textContent = d.note;
+      $('says').innerHTML = d.says.map(x => `<button type="button">“${x[0]}”</button>`).join(''); $('says').querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => say(i))); say(0); };
+    tabs.forEach((b, i) => b.addEventListener('click', () => pick(i))); pick(0);
+    document.getElementById('ent-jump').addEventListener('click', () => document.getElementById('small-ai').scrollIntoView({block: 'start'}));
+  })();
 </script>
 </body>
 </html>
