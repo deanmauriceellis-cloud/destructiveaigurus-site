@@ -266,6 +266,10 @@
   .says button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
   .panel .intent .line{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:21px;line-height:1.35;color:#93c5fd;margin:0;overflow-wrap:anywhere}
   .panel .intent .does{font-size:18px;line-height:1.45;margin:0}
+  .ent .help{font-size:15.5px;line-height:1.5;color:#b9b9c6;font-weight:400;margin:7px 0 0;padding:0 0 0 13px;border-left:2px solid var(--blue);max-width:none}
+  .panel .ent .help,.panel .own p.help{font-size:15.5px;margin:7px 0 0;min-height:0}
+  .ent .help b{color:#93c5fd;font-weight:600}
+  .own dl{row-gap:18px}
   .ent .stay{border-top:1px solid var(--line);margin-top:26px;padding-top:18px}
   @media (prefers-reduced-motion:no-preference){.own.turn dl>*{animation:entin .3s both}.own.turn dt:nth-of-type(2),.own.turn dd:nth-of-type(2){animation-delay:.14s}.own.turn dt:nth-of-type(3),.own.turn dd:nth-of-type(3){animation-delay:.28s}.own.turn dt:nth-of-type(4),.own.turn dd:nth-of-type(4){animation-delay:.42s}@keyframes entin{from{opacity:0}}}
   @media (max-width:980px){.intent{grid-template-columns:1fr;gap:18px}.intent>div+div{padding-left:16px}.same{grid-template-columns:1fr;gap:24px}.own{order:-1}}
@@ -593,7 +597,7 @@
     <section data-panel="enterprise" class="ent" hidden>
       <h2>What if you owned the software you rent?</h2>
       <p class="sub">Enterprise Solutions: software as a service, reinvented with local AI</p>
-      <p class="ent-lead"><b>Here is an example.</b> It starts with a user story: one thing a person at your company needs to get done. Then we show you how to do it locally, with AI running on your own machines.</p>
+      <p class="ent-lead"><b>Here is an example.</b> It starts with a user story: one thing a person at your company needs to get done. Then we show you how to do it locally, with AI running on your own machines, and how we help at each step.</p>
       <div class="local">
         <p><b>All your data is kept local.</b> In the system we build for you, the records, the AI and its answers stay on your own server. Nothing goes out unless you approve it.</p>
         <p><b>No external AI in your system.</b> It never sends your intellectual property or personal information to an outside AI.</p>
@@ -617,10 +621,10 @@
         <div class="own" id="ent-own" aria-live="polite">
           <h3>How to do it locally <span>On your own server</span></h3>
           <dl>
-            <dt>You ask</dt><dd class="ask" id="ent-ask"></dd>
-            <dt>The AI reads</dt><dd><span id="ent-reads"></span></dd>
-            <dt>It prepares</dt><dd><ul id="ent-makes"></ul></dd>
-            <dt>You decide</dt><dd class="decide"><button type="button" data-say="yes">Approve</button><button type="button" data-say="no">Change it</button><p id="ent-said"></p></dd>
+            <dt>You ask</dt><dd><span class="ask" id="ent-ask"></span><p class="help" id="ent-h0"></p></dd>
+            <dt>The AI reads</dt><dd><span id="ent-reads"></span><p class="help" id="ent-h1"></p></dd>
+            <dt>It prepares</dt><dd><ul id="ent-makes"></ul><p class="help" id="ent-h2"></p></dd>
+            <dt>You decide</dt><dd class="decide"><button type="button" data-say="yes">Approve</button><button type="button" data-say="no">Change it</button><p id="ent-said"></p><p class="help" id="ent-h3"></p></dd>
           </dl>
           <p class="stays">Your data stays here.</p>
         </div>
@@ -647,6 +651,9 @@
         <dt>It runs almost anywhere</dt><dd><p>A phone, a handheld scanner or an older computer is enough. It needs no graphics card and no connection.</p></dd>
         <dt>Nothing is exposed</dt><dd><p>It is trained in-house and it runs in-house. No external AI sees what your people ask.</p></dd>
       </dl>
+
+      <h3 class="big" style="font-size:20px">How we build one with you</h3>
+      <dl class="ben"><dt>1. We listen</dt><dd><p>We collect how your people really ask for things: on the floor, on the phone, in their own words.</p></dd><dt>2. We make the list</dt><dd><p>Together we write down everything your software should be able to do from a sentence. That is the list the AI picks from.</p></dd><dt>3. We train it</dt><dd><p>On a machine of yours or ours, using those sentences and your list. The AI is small, so training it again when things change is quick work.</p></dd><dt>4. We try to break it</dt><dd><p>We test it with requests it has never seen, including ones it should refuse. You see the score and the misses.</p></dd><dt>5. We connect it</dt><dd><p>Its answer goes to your software as one line. Your software checks it, does it, or asks.</p></dd><dt>6. We keep it current</dt><dd><p>New products, new nicknames, new jobs: we collect the misses with you and train the next version.</p></dd></dl>
 
       <h3 class="big">What changes when it is yours</h3>
       <p class="never">Your system never sends your IP or PI to an external AI.</p>
@@ -691,7 +698,7 @@
 
       <p class="small">These pages describe how we design systems. Our written agreement says what we will deliver.</p>
       <div class="stay">
-        <div class="links"><a href="/dashboard.html#services">The services</a><a href="/solutions.html">User stories by department</a><a href="/services/details/local-ai.html">How local AI works</a><a href="/services/why-we-can.html">Why we can do this</a></div>
+        <div class="links"><a href="/dashboard.html#services">The services</a><a href="/solutions.html">User stories by department</a><a href="/solutions.html#built">How it gets built</a><a href="/services/details/local-ai.html">How local AI works</a><a href="/services/why-we-can.html">Why we can do this</a></div>
       </div>
     </section>
 
@@ -751,6 +758,7 @@
   window.addEventListener('hashchange', () => { const t = (location.hash||'').slice(1).toLowerCase() || 'intro'; if (strips[alias[t] || t]) show(t); });
   /* Enterprise Solutions: one job, rented and reinvented (S124) */
   (() => {
+    const HELP = [["We put a box and a microphone where your salespeople already work, and test it with their real requests.", "We bring order history, prices and stock into one database on your server, and sort out the customers who are in there twice.", "We turn your own quote form into a template and write your discount rules as fixed rules. The AI fills in the quote, and it cannot invent a price.", "We build the approval screen: the quote, the order it is based on, and anything unusual marked. Approve sends it from your own email."], ["We put it on the technician’s phone, so they can ask in the van.", "We scan the manuals, bring in the old tickets, and link each one to the right piece of equipment.", "We make it quote the manual with its page, next to what your own people wrote last time.", "The technician checks the repair and taps to order parts through your usual supplier. Their notes go back in for next time."], ["We start with the date question, because that is the one that costs money.", "We scan the paper contracts, find the missing ones, and put every version in one place.", "It pulls out dates, notice periods and changed clauses, and a person checks each contract once.", "The dates go on your own calendar with time to act. You or your lawyer sign the letter. The AI does not send it."], ["We set up plain questions, and agree with you what words like “short” and “margin” mean in your company.", "We bring orders, payroll and bills together by month, and give payroll its own lock.", "The arithmetic is done by the database and not by the AI. The AI writes the explanation around it.", "Every figure opens the entries behind it. If something does not add up, you mark it and we trace it together."]];
     const jobs = [
       {tabs:['Account','Contacts','Opportunities','Quotes','Activity','Files'], fields:['Account name *','Contact *','Opportunity *','Stage *','Close date *','Amount','Probability','Lead source *','Next step','Owner *','Price book','Discount code'],
        story:'As a salesperson, I want to quote a repeat order while the customer is still on the phone, so I don’t lose the sale.',
@@ -785,7 +793,7 @@
     const pick = n => {
       const d = jobs[j = n]; tabs.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
       $('tabs').innerHTML = list('i', d.tabs); $('fields').innerHTML = list('span', d.fields); $('today').textContent = d.today;
-      $('story').textContent = d.story; $('ask').textContent = d.ask; $('reads').textContent = d.reads; $('makes').innerHTML = list('li', d.makes); $('said').textContent = 'Nothing is sent or changed until you say so.';
+      $('story').textContent = d.story; $('ask').textContent = d.ask; $('reads').textContent = d.reads; $('makes').innerHTML = list('li', d.makes); $('said').textContent = 'Nothing is sent or changed until you say so.'; HELP[n].forEach((x, i) => { $('h' + i).innerHTML = '<b>How we help:</b> '; $('h' + i).append(x); });
       $('own').classList.remove('turn'); void $('own').offsetWidth; $('own').classList.add('turn');
     };
     tabs.forEach((b, i) => b.addEventListener('click', () => pick(i)));
