@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://destructiveaigurus.com/services/production-defense.html">
 <link href="/assets/fonts/fonts.css" rel="stylesheet">
-<link href="/assets/practice/practice.css" rel="stylesheet">
+<link href="/assets/practice/practice.css?v=124c" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
@@ -33,6 +33,11 @@
 <div class="today"><h3>Today</h3><p>The change passes its own tests. What it breaks is two systems away, and a customer is the one who finds it.</p></div>
 <div class="own"><h3>How to do it locally <span>On your own server</span></h3><dl><dt>You ask</dt><dd class="ask">&ldquo;What could break if we release this on Friday?&rdquo;<p class="help"><b>How we help:</b> We add the question to your release checklist, so it gets asked every time.</p></dd><dt>The AI reads</dt><dd>The change, your source code, and the notes from past failures.<p class="help"><b>How we help:</b> We load your code and your incident notes, and fill in the notes nobody wrote.</p></dd><dt>It prepares</dt><dd><ul><li>The parts of the system this change touches</li><li>The tests to run, and the ones nobody has written yet</li><li>The way back if it goes wrong</li></ul><p class="help"><b>How we help:</b> We help write the missing tests for the parts that hurt you before.</p></dd><dt>You decide</dt><dd>Approve it, change it or throw it away. Nothing is sent or changed until you say so.<p class="help"><b>How we help:</b> Your release manager says go or wait. We rehearse the way back with the team before the first big release.</p></dd></dl><p class="stays">Your data stays here.</p></div>
 </div>
+<h2>A common workflow, and its decisions</h2>
+<p class="big">Is this change safe to release?</p>
+<ol class="flow"><li class="person"><b>Person</b><span>A developer says the change is ready.</span></li><li class="ai"><b>AI</b><span>Lists what it touches and which past failures look like it.</span></li><li class="rule"><b>Rule</b><span>Tests run, and the rules below sort it by risk.</span></li><li class="person"><b>Person</b><span>The release manager says go or wait.</span></li><li class="rule"><b>Rule</b><span>It goes to a few users first, then to everyone.</span></li></ol>
+<table class="rules"><thead><tr><th scope="col">If</th><th scope="col">Then</th></tr></thead><tbody><tr><td>It touches payments or customer records</td><td>Two people must approve</td></tr><tr><td>A test failed</td><td>It does not go, whoever is asking</td></tr><tr><td>Small, tested, and easy to undo</td><td>It can go any day</td></tr></tbody></table>
+<p class="help"><b>How we help:</b> We sort your last year of changes with these rules, and see whether the ones that hurt would have been stopped. Then we connect them to your release tools.</p>
 <h2>The benefits</h2>
 <dl class="ben"><dt>Your source code stays home</dt><dd><p>Your code is some of the most valuable intellectual property you have. The AI that reads it runs on your own server, so no external AI ever sees it.</p></dd><dt>Old failures get remembered</dt><dd><p>The notes from every past incident are part of what the AI reads. When a new change looks like the one that hurt you two years ago, it says so, even if the person who fixed it has left.</p></dd><dt>Releases become ordinary</dt><dd><p>Every release comes with the same short list: what it touches, what to test and how to go back. People stop dreading release day, and you can release when the business needs it.</p></dd><dt>A person makes the call</dt><dd><p>The AI lists the risks. It never releases anything or blocks anything by itself. Your people decide, with better information.</p></dd></dl>
 <h2>What we do</h2>

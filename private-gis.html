@@ -30,7 +30,7 @@
 }
 </script>
 <link href="/assets/fonts/fonts.css" rel="stylesheet">
-<link href="/assets/practice/practice.css" rel="stylesheet">
+<link href="/assets/practice/practice.css?v=124c" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
@@ -49,6 +49,11 @@
 <div class="today"><h3>Today</h3><p>Every map view and address lookup goes to an outside service. It counts them, charges for them, and can see where your people go.</p></div>
 <div class="own"><h3>How to do it locally <span>On your own server</span></h3><dl><dt>You ask</dt><dd class="ask">&ldquo;Which of our sites are in a flood zone, and what is the best route to check them?&rdquo;<p class="help"><b>How we help:</b> We start with the questions your crews ask, on the screens they carry.</p></dd><dt>The AI reads</dt><dd>Public map records, your list of sites and your job records, in one database.<p class="help"><b>How we help:</b> We load the public layers for your area, and turn your site list into points on the map. Bad addresses are fixed with you.</p></dd><dt>It prepares</dt><dd><ul><li>The sites, with the flood zone each one is in</li><li>A route for the day</li><li>A map your crew can open with no signal</li></ul><p class="help"><b>How we help:</b> We build the route and the offline map, and test both on a real day’s work.</p></dd><dt>You decide</dt><dd>Approve it, change it or throw it away. Nothing is sent or changed until you say so.<p class="help"><b>How we help:</b> Your manager changes the order or drops a stop, and sends it. We show your team how to load next year’s records.</p></dd></dl><p class="stays">Your data stays here.</p></div>
 </div>
+<h2>A common workflow, and its decisions</h2>
+<p class="big">Which site gets visited first?</p>
+<ol class="flow"><li class="rule"><b>Rule</b><span>A storm warning or a fault report starts it.</span></li><li class="ai"><b>AI</b><span>Reads the reports and places each one on the map.</span></li><li class="rule"><b>Rule</b><span>The rules below put the sites in order.</span></li><li class="person"><b>Person</b><span>The field manager changes the order and sends the crews.</span></li><li class="rule"><b>Rule</b><span>The route and the offline map go to each phone.</span></li></ol>
+<table class="rules"><thead><tr><th scope="col">If</th><th scope="col">Then</th></tr></thead><tbody><tr><td>People could get hurt</td><td>First, always</td></tr><tr><td>In the flood zone, and water is rising</td><td>Before the road closes</td></tr><tr><td>Routine, and near another stop</td><td>Same trip</td></tr></tbody></table>
+<p class="help"><b>How we help:</b> We put your sites and the public hazard maps in one database, write the order with your field manager, and try it on last winter’s storms.</p>
 <h2>The benefits</h2>
 <dl class="ben"><dt>No charge for each look</dt><dd><p>Your people, your website and your apps can open the map as often as they like. You pay for the server and the upkeep, not for each view.</p></dd><dt>Where you work stays private</dt><dd><p>Your sites, your customers and your routes say a lot about your business. When the maps are yours, no outside map service sees the lookups, and no external AI does either.</p></dd><dt>It works with no signal</dt><dd><p>The map can live on the phone or tablet. It opens in a basement, on a boat or down a valley.</p></dd><dt>One question can use many sources</dt><dd><p>Roads, property lines, flood zones, wetlands and census figures sit in the same database as your own records, so one question can use all of them.</p></dd><dt>You can see where it came from</dt><dd><p>We start from public records: the Census Bureau, the Geological Survey, FEMA, NOAA and your own state and city. Each layer keeps its source and its date, and we show your team how to bring in the next update.</p></dd></dl>
 <h2>From our own build</h2>

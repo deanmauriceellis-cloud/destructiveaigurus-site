@@ -101,3 +101,15 @@ footer .creed{color:var(--soft)}
 .built li{margin:0 0 20px;padding-left:4px}
 .built li::marker{color:var(--blue);font-weight:700}
 .built li .help{margin-top:8px}
+.flow{list-style:none;margin:0 0 20px;padding:0}
+.flow li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:0 16px;padding:9px 0;align-items:baseline;max-width:none;margin:0}
+.flow li b{font-size:14px;font-weight:600;border-radius:4px;padding:2px 0 3px;text-align:center}
+.flow .rule b{background:#1f3b6e;color:#dbeafe}
+.flow .ai b{background:#3b2a63;color:#e9ddff}
+.flow .person b{background:var(--blue);color:#04060c}
+.rules{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:16.5px;line-height:1.45}
+.rules th,.rules td{text-align:left;vertical-align:top;padding:9px 18px 9px 0;border-bottom:1px solid var(--line);font-weight:400;width:50%}
+.rules th{font-size:15px;color:#8f8f9e;padding-top:0}
+.rules td:last-child{font-weight:600}
+.wf summary i{font-style:normal;font-size:14px;font-weight:600;background:#1f3b6e;color:#dbeafe;border-radius:4px;padding:2px 9px 3px;margin-right:9px;white-space:nowrap}
+.wfb{padding-top:14px}

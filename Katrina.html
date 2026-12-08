@@ -270,9 +270,37 @@
   .panel .ent .help,.panel .own p.help{font-size:15.5px;margin:7px 0 0;min-height:0}
   .ent .help b{color:#93c5fd;font-weight:600}
   .own dl{row-gap:18px}
+  .ent .flow{list-style:none;margin:0 0 20px;padding:0}
+  .ent .flow li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:0 16px;padding:9px 0;align-items:baseline;max-width:none;margin:0}
+  .ent .flow li b{font-size:14px;font-weight:600;border-radius:4px;padding:2px 0 3px;text-align:center}
+  .ent .flow .rule b{background:#1f3b6e;color:#dbeafe}
+  .ent .flow .ai b{background:#3b2a63;color:#e9ddff}
+  .ent .flow .person b{background:var(--blue);color:#04060c}
+  .ent .rules{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:16.5px;line-height:1.45}
+  .ent .rules th,.rules td{text-align:left;vertical-align:top;padding:9px 18px 9px 0;border-bottom:1px solid var(--line);font-weight:400;width:50%}
+  .ent .rules th{font-size:15px;color:#8f8f9e;padding-top:0}
+  .ent .rules td:last-child{font-weight:600}
+  .ent .flow{max-width:980px}
+  .dec{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,9fr) minmax(0,9fr);gap:28px;margin:0 0 22px;align-items:start}
+  .dec h3{margin:0 0 10px;font-size:18px}
+  .dec .q{margin:0 0 13px}
+  .dec .q span{display:block;color:var(--muted);font-size:15px;margin:0 0 5px}
+  .dec .q button{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 12px;margin:0 6px 6px 0;border:1px solid #33334a;border-radius:6px;font-size:15.5px;color:#b9b9c6}
+  .dec .q button:hover{border-color:var(--blue);color:var(--text)}
+  .dec .q button[aria-pressed="true"]{background:rgba(59,130,246,.22);border-color:var(--blue);color:var(--text);font-weight:600}
+  .dec .q button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  #dec-rules{margin:0;padding:0 0 0 1.5em}
+  #dec-rules li{padding:8px 10px;margin:0 0 5px;border-radius:6px;color:#b9b9c6;line-height:1.4}
+  #dec-rules li.no{color:#6f6f80}
+  #dec-rules li.yes{background:var(--blue);color:#04060c;font-weight:600}
+  #dec-rules li::marker{color:var(--muted)}
+  .dec .out{border:2px solid var(--blue);border-radius:8px;padding:16px 20px 18px;min-height:190px}
+  .panel .dec .res{font-family:"Syne","DM Sans",system-ui,sans-serif;font-weight:700;font-size:24px;line-height:1.22;margin:0 0 8px}
+  .panel .dec p{font-size:16px;margin:0}
+  .panel .dec p.small{font-size:14.5px}
   .ent .stay{border-top:1px solid var(--line);margin-top:26px;padding-top:18px}
   @media (prefers-reduced-motion:no-preference){.own.turn dl>*{animation:entin .3s both}.own.turn dt:nth-of-type(2),.own.turn dd:nth-of-type(2){animation-delay:.14s}.own.turn dt:nth-of-type(3),.own.turn dd:nth-of-type(3){animation-delay:.28s}.own.turn dt:nth-of-type(4),.own.turn dd:nth-of-type(4){animation-delay:.42s}@keyframes entin{from{opacity:0}}}
-  @media (max-width:980px){.intent{grid-template-columns:1fr;gap:18px}.intent>div+div{padding-left:16px}.same{grid-template-columns:1fr;gap:24px}.own{order:-1}}
+  @media (max-width:980px){.dec{grid-template-columns:1fr;gap:20px}.dec .out{min-height:0}.intent{grid-template-columns:1fr;gap:18px}.intent>div+div{padding-left:16px}.same{grid-template-columns:1fr;gap:24px}.own{order:-1}}
   @media (max-width:820px){
     .panel .ent-lead{font-size:17px}
     .jobs{gap:0 18px}.jobs button{font-size:16px;padding:8px 0 9px}
@@ -609,6 +637,7 @@
         <button type="button" data-job="1" aria-pressed="false">Support</button>
         <button type="button" data-job="2" aria-pressed="false">Contracts</button>
         <button type="button" data-job="3" aria-pressed="false">Reports</button>
+        <button type="button" class="jump" id="ent-jump2">Workflows and decisions</button>
         <button type="button" class="jump" id="ent-jump">Your own small AI</button>
       </div>
       <div class="story" aria-live="polite"><h3>The user story</h3><p id="ent-story"></p></div>
@@ -630,6 +659,21 @@
         </div>
       </div>
       <p class="drawn">The people and records in these examples are made up. Yours would start from your own user stories.</p>
+
+      <h3 class="big" id="workflows">Common workflows, with the decisions in them</h3>
+      <p>Most work is a chain of steps with a few decisions in it. The good part is deciding who does what: a rule, the AI or a person. Change the facts below and see which rule decides.</p>
+      <div class="jobs" role="group" aria-label="Pick a workflow"><span>Pick a workflow:</span><button type="button" data-flow="0" aria-pressed="true">Refund</button><button type="button" data-flow="1" aria-pressed="false">Purchase</button><button type="button" data-flow="2" aria-pressed="false">Service call</button><button type="button" data-flow="3" aria-pressed="false">New customer</button></div>
+      <div class="dec">
+        <div><h3>The facts</h3><div id="dec-facts"></div><p class="small" id="dec-read"></p></div>
+        <div><h3>Your rules, from the top</h3><ol id="dec-rules"></ol></div>
+        <div class="out" aria-live="polite"><h3>The decision</h3><p class="res" id="dec-res"></p><p id="dec-why"></p></div>
+      </div>
+      <ol class="flow" id="dec-flow"></ol>
+      <p class="drawn">An example drawn for this page. You would decide what &ldquo;small&rdquo; and &ldquo;large&rdquo; mean, and you can change any rule.</p>
+      <dl class="ben"><dt>Rules decide what can be written down</dt><dd><p>They are yours, in plain words, and they give the same answer every time. You can read them, test them and change them.</p></dd><dt>The AI reads and prepares</dt><dd><p>It turns a message, a form or a phone call into facts, and drafts what comes next. It does not make the decision.</p></dd><dt>A person decides what needs judgment</dt><dd><p>The case arrives with the facts, the rule that stopped it and what happened last time. What they decide is kept.</p></dd></dl>
+      <h3 class="big" style="font-size:20px">How we help you build one</h3>
+      <dl class="ben"><dt>1. We find the real workflow</dt><dd><p>We follow a few real cases from start to finish. What people do is usually not what the procedure says.</p></dd><dt>2. We write the rules with you</dt><dd><p>In plain words, with a name beside each one: who owns it and who can change it.</p></dd><dt>3. We test them on last year</dt><dd><p>We run your past cases through the rules and compare the answers with what your people decided. Where they differ, we talk.</p></dd><dt>4. We start with a person checking everything</dt><dd><p>Then you let the safest rule run by itself. Then the next one, when you are ready.</p></dd><dt>5. We make every decision easy to explain</dt><dd><p>For any case you can see the facts, the rule and the person. That matters when a customer, an auditor or a judge asks why.</p></dd><dt>6. We show you how to change a rule</dt><dd><p>You try it on past cases, see what would have been different, and switch it on. No new software, and no waiting for us.</p></dd></dl>
+      <p class="links" style="margin-bottom:38px"><a href="/solutions.html">A workflow for every department</a></p>
 
       <h3 class="big" id="small-ai">Another use case: a small AI of your own</h3>
       <p>Not every job needs a big AI. For Katrina&rsquo;s Mystic Visitors Guide we trained a small one ourselves, on our own computer. Its whole job is to work out what you want. You say it your way, the AI picks the intent, and the app does it. It is about the size of one phone photo, and it runs inside the phone with no internet.</p>
@@ -675,7 +719,7 @@
         <dt>Your IP and PI are never sent to an external AI</dt><dd><p>Your intellectual property is what makes you different: designs, pricing, source code, methods. Personal information is what people trusted you with: names, addresses, health and payment details. Give either one to an outside AI and you depend on that company’s terms about what it keeps and what it learns from. With local AI there is no outside AI company in the picture.</p><p class="prac"><b>In practice:</b> Your people can use AI on the real records, not on cleaned-up samples.</p></dd>
         <dt>The cost stops growing with use</dt><dd><p>Rented software is usually priced by the person, and its AI is often charged by use. Your own system costs the server, the power and the upkeep. Those are real costs, and you know them in advance.</p><p class="prac"><b>In practice:</b> Everyone who needs it can use it, including the warehouse and the part-timers.</p></dd>
         <dt>Your people get their time back</dt><dd><p>Nobody copies a name from one screen to another, hunts for the last version or fills in boxes so a report will work. The AI reads, finds and drafts. A person checks.</p><p class="prac"><b>In practice:</b> The quote goes out while the customer is still on the phone.</p></dd>
-        <dt>You stay in control</dt><dd><p>Nothing is sent or changed until a person approves it. The system keeps a record of what the AI read, what it prepared and who said yes.</p><p class="prac"><b>In practice:</b> When someone asks “who decided that?”, you can show them.</p></dd>
+        <dt>You stay in control</dt><dd><p>Nothing is sent or changed until a person, or a rule you wrote, approves it. The system keeps a record of what the AI read, what it prepared and who said yes.</p><p class="prac"><b>In practice:</b> When someone asks “who decided that?”, you can show them.</p></dd>
         <dt>It fits how you work</dt><dd><p>It is built from your own user stories, in your own words, with only the steps you need. When your work changes, the system changes with it. You do not wait for a software company’s next release.</p><p class="prac"><b>In practice:</b> New people learn your way of working, not a product’s menus.</p></dd>
         <dt>One question can cross the whole company</dt><dd><p>Rented services each hold a piece: sales here, support there, contracts somewhere else. When the records are together on your own server, one question can use all of them.</p><p class="prac"><b>In practice:</b> “Is the school’s boiler still under warranty, and who signed the contract?” gets one answer.</p></dd>
         <dt>Nobody can take it away</dt><dd><p>A price rise, a product that gets discontinued or an outage at another company does not stop your work. The system and its database are yours, and they run in your building even when the internet is down.</p><p class="prac"><b>In practice:</b> You plan around your own business, not around someone else’s renewal date.</p></dd>
@@ -799,6 +843,34 @@
     tabs.forEach((b, i) => b.addEventListener('click', () => pick(i)));
     document.querySelectorAll('.decide button').forEach(b => b.addEventListener('click', () => $('said').textContent = jobs[j][b.dataset.say]));
     pick(0);
+  })();
+  /* workflows with decisions: the first rule that matches decides (S124) */
+  (() => {
+    const flows = [
+      {read:'The AI reads these from the customer’s message.', facts:[['Amount',['Small','Medium','Large']],['Receipt',['Yes','No']],['Refunds this year',['None','A few','Many']]],
+       rules:[['Many refunds this year',f=>f[2]===2,'A person looks first','person','The history goes to the support lead with the request.'],['A large amount',f=>f[0]===2,'A manager decides','person','The manager sees the order, the reason and the customer’s history.'],['No receipt, unless it is small',f=>f[1]===1&&f[0]>0,'A person finds the order','person','Someone looks it up and decides.'],['Everything else',()=>true,'Approved','rule','The refund joins the next payment run.']],
+       steps:[['ai','Reads the message and fills in the facts.'],['rule','Your rules decide, or name who decides.'],['person','Looks at the ones that need judgment.'],['ai','Drafts the reply in your own tone.'],['rule','The refund is paid in the next run and the record is closed.']]},
+      {read:'The AI reads these from the request and your budget.', facts:[['Cost',['Small','Medium','Large']],['In the budget',['Yes','No']],['Supplier',['Known','New']]],
+       rules:[['A large cost',f=>f[0]===2,'A director decides','person','The director sees the request, the budget and two other prices.'],['A new supplier',f=>f[2]===1,'Purchasing checks the supplier','person','They check who it is and where the money would go.'],['Not in the budget',f=>f[1]===1,'The budget owner decides','person','They see what would have to wait.'],['Everything else',()=>true,'Approved','rule','The order is written and ready to send.']],
+       steps:[['person','Says what they need and why.'],['ai','Finds the price, the supplier and the budget line.'],['rule','Your rules decide, or name who decides.'],['person','Decides the ones that need judgment.'],['rule','The order goes out, and the budget is updated.']]},
+      {read:'The AI reads these from the call and the customer’s record.', facts:[['The problem',['Someone could get hurt','Not working properly','Routine check']],['Contract customer',['Yes','No']],['Part in the van',['Yes','No']]],
+       rules:[['Someone could get hurt',f=>f[0]===0,'Send the nearest technician now','person','The dispatcher confirms while the customer is on the phone.'],['The part is not in the van',f=>f[2]===1,'Order the part, then book','person','The dispatcher approves the order and calls the customer.'],['Contract customer, not working properly',f=>f[1]===0&&f[0]===1,'Next free technician','rule','The visit is booked, and the customer gets the time.'],['Everything else',()=>true,'Offer the next open time','rule','The customer picks a time that suits them.']],
+       steps:[['ai','Turns the call into a job: who, what, where, how urgent.'],['rule','Your rules set the order.'],['person','The dispatcher confirms or moves it.'],['ai','Gives the technician the history and the parts list.'],['rule','When the job is closed, the invoice is drafted.']]},
+      {read:'The AI reads these from the form and your records.', facts:[['Details complete',['Yes','No']],['Already in your records',['No','Similar name']],['Wants to pay later',['No','Yes']]],
+       rules:[['A similar name is already there',f=>f[1]===1,'A person checks if it is the same company','person','Both records are shown side by side.'],['Details are missing',f=>f[0]===1,'Ask for what is missing','person','The AI drafts the email, and a person sends it.'],['Wants to pay later',f=>f[2]===1,'Finance decides','person','Finance sets the limit. The AI does not score people.'],['Everything else',()=>true,'Account set up','rule','Sales, billing and support all get the same record.']],
+       steps:[['person','Fills in the form, or sends an email.'],['ai','Reads it and looks for the same company in your records.'],['rule','Your rules decide, or name who decides.'],['person','Decides the ones that need judgment.'],['rule','The account is set up once, for every system.']]}
+    ];
+    const $ = id => document.getElementById('dec-' + id), tabs = document.querySelectorAll('[data-flow]'), W = {ai:'AI', rule:'Rule', person:'Person'}; let n = 0, f = [0, 0, 0];
+    const run = () => { const d = flows[n], k = d.rules.findIndex(r => r[1](f)), r = d.rules[k];
+      $('facts').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', f[b.dataset.q] === +b.dataset.o));
+      $('rules').innerHTML = d.rules.map((x, i) => `<li class="${i < k ? 'no' : i === k ? 'yes' : ''}">${x[0]}</li>`).join('');
+      $('res').textContent = r[2]; $('res').className = 'res ' + r[3]; $('why').textContent = (r[3] === 'rule' ? 'Decided by your rule. ' : 'A person decides. ') + r[4]; };
+    const pick = i => { const d = flows[n = i]; f = [0, 0, 0]; if (i === 2) f = [1, 0, 0]; tabs.forEach((b, j) => b.setAttribute('aria-pressed', j === i)); $('read').textContent = d.read;
+      $('facts').innerHTML = d.facts.map((q, a) => `<div class="q"><span>${q[0]}</span>${q[1].map((o, b) => `<button type="button" data-q="${a}" data-o="${b}">${o}</button>`).join('')}</div>`).join('');
+      $('facts').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { f[b.dataset.q] = +b.dataset.o; run(); }));
+      $('flow').innerHTML = d.steps.map(s => `<li class="${s[0]}"><b>${W[s[0]]}</b><span>${s[1]}</span></li>`).join(''); run(); };
+    tabs.forEach((b, i) => b.addEventListener('click', () => pick(i))); pick(0);
+    document.getElementById('ent-jump2').addEventListener('click', () => document.getElementById('workflows').scrollIntoView({block: 'start'}));
   })();
   /* the small AI: words to one intent. Katrina's lines are the released model's own recorded results (LMA_TinyAI v0.6.4 reference-lines.tsv) */
   (() => {

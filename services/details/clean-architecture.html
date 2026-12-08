@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://destructiveaigurus.com/services/details/clean-architecture.html">
 <link href="/assets/fonts/fonts.css" rel="stylesheet">
-<link href="/assets/practice/practice.css" rel="stylesheet">
+<link href="/assets/practice/practice.css?v=124c" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
@@ -33,6 +33,11 @@
 <div class="today"><h3>Today</h3><p>Each new system was connected to the old ones in a hurry. When one changes, something else breaks, and somebody fixes the records by hand.</p></div>
 <div class="own"><h3>How to do it locally <span>On your own server</span></h3><dl><dt>You ask</dt><dd class="ask">&ldquo;Which customers are in billing but missing from support?&rdquo;<p class="help"><b>How we help:</b> We start with the mismatch that annoys people most.</p></dd><dt>The AI reads</dt><dd>Your billing, support and sales records, side by side.<p class="help"><b>How we help:</b> We connect the systems to a read-only copy first, so nothing live can break.</p></dd><dt>It prepares</dt><dd><ul><li>The records that do not match, and why</li><li>One corrected version of each, waiting for you</li><li>The connection that caused it</li></ul><p class="help"><b>How we help:</b> We agree which system is right about what: billing for addresses, say, and sales for contacts.</p></dd><dt>You decide</dt><dd>Approve it, change it or throw it away. Nothing is sent or changed until you say so.<p class="help"><b>How we help:</b> A person approves each batch of corrections. Once it is steady, we replace the link that caused it.</p></dd></dl><p class="stays">Your data stays here.</p></div>
 </div>
+<h2>A common workflow, and its decisions</h2>
+<p class="big">Two systems disagree about a customer</p>
+<ol class="flow"><li class="rule"><b>Rule</b><span>The nightly check finds two different addresses.</span></li><li class="ai"><b>AI</b><span>Looks at recent letters, orders and calls for the likely right one.</span></li><li class="rule"><b>Rule</b><span>The rules below say whether it can be fixed without asking.</span></li><li class="person"><b>Person</b><span>Someone who knows the customer decides the rest.</span></li><li class="rule"><b>Rule</b><span>Both systems are updated, and the old value is kept.</span></li></ol>
+<table class="rules"><thead><tr><th scope="col">If</th><th scope="col">Then</th></tr></thead><tbody><tr><td>Only spelling or capitals differ</td><td>Fix it from the system that is in charge</td></tr><tr><td>The bank details differ</td><td>A person calls the customer on a known number</td></tr><tr><td>The same mismatch keeps coming back</td><td>Fix the link, not the record</td></tr></tbody></table>
+<p class="help"><b>How we help:</b> We agree which system is in charge of each field, start with the rules that are safe, and widen them as you trust the results.</p>
 <h2>In detail</h2>
 <dl class="ben"><dt>Type it once</dt><dd><p>A new address entered in one place reaches the others. People stop copying between screens, and customers stop being asked again for what they already told you.</p></dd><dt>Fewer connections to break</dt><dd><p>Many separate links between systems become a few clear ones, with a record of what passed through each. When something stops, you can see where.</p></dd><dt>The AI helps with the dull part</dt><dd><p>Matching names, spotting duplicates and noticing that a supplier changed a file format is slow work for people. A local AI is good at it, and a person approves the changes.</p></dd><dt>Your records do not take a detour</dt><dd><p>Many tools that connect systems pass your data through their own cloud. These connections run on your own server, and no external AI reads what goes through them.</p></dd></dl>
 <h2>What we do</h2>
