@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Open map data &mdash; Katrina&rsquo;s Mystic Visitors Guide &mdash; Destructive AI Gurus, LLC</title>
-<meta name="description" content="Map, place and walking-path data in this app come in part from OpenStreetMap. That part is made available here under the Open Database License 1.0.">
+<meta name="description" content="OpenStreetMap data in Katrina&rsquo;s Mystic Visitors Guide, free to download.">
 <link rel="canonical" href="https://destructiveaigurus.com/openstreetmap-data/">
 <link href="/assets/fonts/fonts.css" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -38,20 +38,7 @@ a{color:inherit;text-decoration:none}
 .body{padding:6px 0 10px}
 section{border-bottom:1px solid var(--line);padding:38px 0}
 section:last-of-type{border-bottom:0}
-section h2{font-family:'Syne',sans-serif;font-weight:700;font-size:1.25rem;line-height:1.25;
-           letter-spacing:-.015em;margin-bottom:18px}
-section p, section li{font-size:1rem;line-height:1.8;color:#c2c8d6}
-section p + p{margin-top:16px}
-section ul{padding-left:1.2em}
-section li + li{margin-top:10px}
-code{font-family:'JetBrains Mono',monospace;font-size:.86em;color:var(--text)}
-.tablewrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:520px}
-th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line);
-      font-size:.95rem;line-height:1.65;color:#c2c8d6}
-th{font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.14em;color:var(--muted);font-weight:400}
-td:first-child{white-space:nowrap}
-.also{margin-top:18px}
+section p{font-size:1rem;line-height:1.8;color:#c2c8d6}
 main a{color:var(--blue-lit);border-bottom:1px solid rgba(147,197,253,.3)}
 main a:hover{border-bottom-color:var(--blue-lit)}
 
@@ -64,12 +51,6 @@ footer a{color:var(--blue-lit)}
   .bar{padding:15px 22px;gap:12px}
   .nav{gap:15px;font-size:.56rem;letter-spacing:.14em}
   .doc{padding:44px 0 24px}
-  table{min-width:0}
-  table,tbody,tr,td{display:block}
-  thead{display:none}
-  tr{border-bottom:1px solid var(--line);padding:12px 0}
-  td{border-bottom:0;padding:3px 0}
-  td:first-child{white-space:normal;word-break:break-all}
 }
 </style>
 </head>
@@ -88,7 +69,7 @@ footer a{color:var(--blue-lit)}
 <main>
 <div class="doc">
   <div class="shell">
-    <h1>Open map data &mdash; Katrina&rsquo;s Mystic Visitors Guide</h1>
+    <h1>Open map data</h1>
   </div>
 </div>
 
@@ -96,59 +77,10 @@ footer a{color:var(--blue-lit)}
   <div class="shell"><div class="prose">
 
     <section>
-      <p>Map, place and walking-path data in this app come in part from OpenStreetMap.
-        That part is made available here under the
-        <strong>Open Database License 1.0</strong> (<a href="/openstreetmap-data/LICENSE-ODbL-1.0.txt"><code>LICENSE-ODbL-1.0.txt</code></a>,
-        opendatacommons.org/licenses/odbl/1-0/).</p>
-      <p><strong>Attribution:</strong> &copy; OpenStreetMap contributors.<br>
-        <strong>Questions or requests:</strong> <!--email_off--><a href="mailto:contact@destructiveaigurus.com">contact@destructiveaigurus.com</a><!--email_on--></p>
-    </section>
-
-    <section>
-      <h2>What this export covers</h2>
-      <ul>
-        <li>App version <strong>20261017.1</strong>. Exported 2026-11-25.</li>
-        <li>The same data ships in the iPhone edition built from this release&rsquo;s content.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Files</h2>
-      <div class="tablewrap">
-      <table>
-        <thead><tr><th>File</th><th>What it holds</th></tr></thead>
-        <tbody>
-          <tr><td><a href="/openstreetmap-data/walking-route-network.sqlite"><code>walking-route-network.sqlite</code></a></td>
-              <td>The walking-route network the app uses (46,349 edges, 43,087 nodes).</td></tr>
-          <tr><td><a href="/openstreetmap-data/walking-route-network.geojson"><code>walking-route-network.geojson</code></a></td>
-              <td>The same network as GeoJSON LineStrings (WGS 84; <code>source</code>/<code>target</code> are node ids, <code>length_m</code> in metres, <code>mtfcc</code> = the segment&rsquo;s feature class).</td></tr>
-          <tr><td><a href="/openstreetmap-data/places-osm-derived.geojson"><code>places-osm-derived.geojson</code></a> / <a href="/openstreetmap-data/places-osm-derived.csv"><code>.csv</code></a></td>
-              <td>457 places of OpenStreetMap origin, with only their fields from OpenStreetMap (212 with coordinates).</td></tr>
-          <tr><td><a href="/openstreetmap-data/export-manifest.json"><code>export-manifest.json</code></a></td>
-              <td>Counts and the SHA-256 of every file.</td></tr>
-          <tr><td><a href="/openstreetmap-data/SHA256SUMS"><code>SHA256SUMS</code></a></td>
-              <td>Checksums of every file in this folder.</td></tr>
-        </tbody>
-      </table>
-      </div>
-      <p class="also"><a href="/openstreetmap-data/README.md"><code>README.md</code></a> &middot; <a href="/openstreetmap-data/LICENSE-ODbL-1.0.txt"><code>LICENSE-ODbL-1.0.txt</code></a></p>
-    </section>
-
-    <section>
-      <h2>Which data is included</h2>
-      <ul>
-        <li><strong>The walking-route network, as a whole.</strong> Some of its paths come from
-          OpenStreetMap and some from public-domain sources; they cannot all be told
-          apart, so the whole network is offered under ODbL.</li>
-        <li><strong>Places of OpenStreetMap origin:</strong> 32 lodging places
-          imported from OpenStreetMap, and 425
-          places first created from OpenStreetMap data. Only fields that still come
-          from OpenStreetMap are included; values from other sources are left out.</li>
-        <li><strong>Not included:</strong> the rest of the app&rsquo;s database (stories, narration,
-          images, audio and other content), which is a separate, independent
-          collection under ODbL &sect;4.5; and the map tiles, which are a Produced Work
-          (ODbL &sect;4.3) and carry the attribution above.</li>
-      </ul>
+      <p>Some of the data in Katrina&rsquo;s Mystic Visitors Guide is &copy; OpenStreetMap contributors, under the
+        <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>.
+        <a href="/openstreetmap-data/openstreetmap-data.zip">Download it here</a>, or write to
+        <!--email_off--><a href="mailto:contact@destructiveaigurus.com">contact@destructiveaigurus.com</a><!--email_on-->.</p>
     </section>
 
   </div></div>
