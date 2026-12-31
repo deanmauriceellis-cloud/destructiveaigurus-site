@@ -1,0 +1,1286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The browser itself refuses every request from this page: nothing can be sent. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <!-- A hidden testbed: search engines are asked to stay away. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Build your own page: a demo – Katrina's Mystic Visitors Guide</title>
+  <style>
+
+:root {
+  --paper: #f3f5f4;
+  --sheet: #ffffff;
+  --ink: #1f2a33;
+  --ink-soft: #4a5862;
+  --harbor: #1e5c63;
+  --harbor-deep: #154349;
+  --brick: #8c2f2b;
+  --brass: #8a6a1f;
+  --mist: #d4dddc;
+  --serif: "DejaVu Serif", Georgia, serif;
+  --sans: "DejaVu Sans", Verdana, sans-serif;
+  --measure: 40rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.wrap { max-width: var(--measure); margin: 0 auto; padding-inline: 1.25rem; }
+.wrap.wide { max-width: 64rem; }
+main.wrap { padding-block: 2rem 3rem; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.25; color: var(--ink); }
+h1 { font-size: 2rem; margin: 0 0 0.75rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.25rem; margin: 2rem 0 0.5rem; }
+p { margin: 0 0 1rem; }
+.lede { font-family: var(--serif); font-size: 1.125rem; line-height: 1.7; color: var(--ink-soft); max-width: 36rem; }
+.note, .hint, .count, .crumb { color: var(--ink-soft); font-size: 0.9375rem; }
+.hint { margin: 0.35rem 0 0; }
+strong { font-weight: 700; }
+
+a { color: var(--harbor); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { color: var(--harbor-deep); text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--sheet); padding: 0.5rem 0.75rem; z-index: 10; }
+
+.proto {
+  background: var(--ink);
+  color: #f3f5f4;
+  font-size: 0.8125rem;
+  text-align: center;
+  padding: 0.35rem 1rem;
+}
+
+header.site { background: var(--sheet); border-bottom: 1px solid var(--mist); }
+.bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem 1.5rem; padding-block: 1rem; }
+.mark { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; }
+.mark:hover { color: var(--ink); }
+.mark-name { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; }
+.mark-sub { font-size: 0.8125rem; color: var(--ink-soft); }
+header nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+header nav a { text-decoration: none; font-size: 0.9375rem; }
+header nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 3px; }
+
+footer.site { border-top: 1px solid var(--mist); background: var(--sheet); padding-block: 1.5rem 2rem; font-size: 0.9375rem; color: var(--ink-soft); }
+.fine { font-size: 0.8125rem; }
+.proto-index ul { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.8125rem; }
+
+.search, .stack { display: grid; gap: 1.25rem; margin: 1.5rem 0; max-width: 32rem; }
+.search { grid-template-columns: 1fr; background: var(--sheet); border: 1px solid var(--mist); border-left: 4px solid var(--harbor); padding: 1.5rem; }
+label, legend { display: block; font-weight: 700; margin-bottom: 0.35rem; }
+input[type="time"] { font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid #8a979d; border-radius: 3px; padding: 0.35rem 0.5rem; }
+input[type="time"]:disabled { color: var(--mist); background: var(--paper); border-color: var(--mist); }
+.day { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; padding: 0.4rem 0; border-bottom: 1px solid var(--mist); }
+.day-name { flex: 1 0 60%; font-weight: 700; font-size: 0.9375rem; }
+@media (min-width: 40rem) {
+  .hours-form { width: 37.5rem; }
+  .day { display: grid; grid-template-columns: 6rem 5.5rem auto auto auto 1fr; }
+}
+@media (max-width: 30rem) { .day input[type="time"] { font-size: 0.875rem; padding: 0.35rem 0.25rem; } }
+.day > span:empty { flex: 0 0 5.5rem; }
+.day .small { white-space: nowrap; padding-inline: 0.5rem; }
+.day label { font-weight: 400; margin: 0; }
+.day label input { accent-color: var(--harbor); }
+.proto-switch { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0 0 0.75rem; padding: 0.5rem 0.75rem; border: 1px dashed var(--ink-soft); font-size: 0.875rem; color: var(--ink-soft); }
+.proto-switch [aria-pressed="true"] { background: var(--harbor); color: #fff; }
+.found { margin: 0 0 0.75rem; padding: 0.6rem 0.75rem; background: var(--sheet); border-left: 4px solid var(--brick); }
+.found p { margin: 0 0 0.4rem; }
+.hours-shown { white-space: pre-line; margin: 0; padding: 0.5rem 0.75rem; background: var(--sheet); border-left: 4px solid var(--mist); }
+input[type="text"], input[type="search"], input[type="email"], select, textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1px solid #8a979d;
+  border-radius: 3px;
+  padding: 0.55rem 0.65rem;
+}
+textarea { resize: vertical; }
+input[type="file"] { font: inherit; font-size: 0.9375rem; }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+.field.check { display: flex; gap: 0.6rem; align-items: flex-start; }
+.field.check label { font-weight: 400; margin: 0; }
+.field.check input { margin-top: 0.35rem; accent-color: var(--harbor); }
+
+.btn {
+  display: inline-block;
+  justify-self: start;
+  font: inherit;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--harbor);
+  border: 2px solid var(--harbor);
+  border-radius: 3px;
+  padding: 0.6rem 1.2rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--harbor-deep); border-color: var(--harbor-deep); color: #ffffff; }
+.btn.quiet { background: transparent; color: var(--harbor); }
+.btn.quiet:hover { background: #e6efee; color: var(--harbor-deep); }
+.btn.danger { background: transparent; color: var(--brick); border-color: var(--brick); }
+.btn.danger:hover { background: #f6e9e8; }
+.live { min-height: 1.6em; margin: 0; font-weight: 700; color: var(--harbor-deep); }
+
+.aside { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--mist); }
+.aside h2 { margin-top: 0; }
+.steps { padding-left: 1.4rem; }
+.steps li { margin-bottom: 0.5rem; padding-left: 0.25rem; }
+
+.results { list-style: none; padding: 0; margin: 1rem 0; }
+.result { padding: 1rem 0; border-bottom: 1px solid var(--mist); }
+.result h2 { margin: 0 0 0.25rem; font-size: 1.25rem; }
+.hints { margin: 0; color: var(--ink-soft); font-size: 0.9375rem; }
+.sep { color: var(--ink-soft); }
+
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1.5rem; margin: 1rem 0 1.5rem; }
+.facts dt { font-weight: 700; }
+.facts dd { margin: 0; }
+
+.claim-box { background: var(--sheet); border: 1px solid var(--mist); border-top: 4px solid var(--harbor); padding: 1.25rem 1.5rem 1.5rem; margin-top: 2rem; }
+.claim-box h2 { margin-top: 0; }
+
+.places { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 1rem; }
+.placecard { background: var(--sheet); border: 1px solid var(--mist); padding: 1rem 1.25rem; }
+.placecard h2 { margin: 0; }
+.placecard .actions { margin: 0.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.state { margin: 0.75rem 0 0; font-weight: 700; padding-left: 0.75rem; border-left: 4px solid var(--mist); }
+.state-review { border-left-color: var(--harbor); }
+.state-confirm { border-left-color: var(--brass); }
+.state-act { border-left-color: var(--brick); color: var(--brick); }
+
+.route { list-style: none; margin: 2rem 0; padding: 0; counter-reset: stop; }
+.stop { position: relative; padding: 0 0 1.75rem 3rem; counter-increment: stop; }
+.stop::before {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  top: 1.6rem;
+  bottom: -0.1rem;
+  width: 2px;
+  background: var(--harbor);
+}
+.stop:last-child::before { display: none; }
+.stop.next::before { background: repeating-linear-gradient(to bottom, var(--mist) 0 6px, transparent 6px 11px); }
+.stop.now::before { background: repeating-linear-gradient(to bottom, var(--mist) 0 6px, transparent 6px 11px); }
+.dot {
+  position: absolute;
+  left: 0.3rem;
+  top: 0.35rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--harbor);
+  border: 2px solid var(--harbor);
+}
+.stop.next .dot { background: var(--paper); border-color: #8a979d; }
+.stop.now .dot {
+  left: 0;
+  top: 0.05rem;
+  width: 1.85rem;
+  height: 1.85rem;
+  background: var(--sheet);
+  border: 4px solid var(--brass);
+  box-shadow: 0 0 0 4px #efe3c4;
+}
+.stop h2 { margin: 0 0 0.2rem; font-size: 1.125rem; }
+.stop.next h2 { color: var(--ink-soft); font-weight: 400; }
+.stop.now h2 { font-size: 1.375rem; }
+.stop p { margin: 0; color: var(--ink-soft); font-size: 0.9375rem; max-width: 30rem; }
+
+.editor { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 60rem) {
+  .editor { grid-template-columns: minmax(0, 1fr) 23.75rem; align-items: start; }
+  .editor .preview { position: sticky; top: 1rem; }
+  .ed-jump { display: none; }
+}
+.problem { background: #f6e9e8; border-left: 4px solid var(--brick); padding: 0.75rem 1rem; margin-bottom: 1rem; }
+.problem p { margin: 0 0 0.35rem; font-weight: 700; }
+.problem ul { margin: 0; padding-left: 1.2rem; }
+.as-link { font: inherit; text-align: left; color: var(--brick); background: none; border: 0; padding: 0.15rem 0; text-decoration: underline; cursor: pointer; }
+
+.meters { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 0.75rem 1.25rem; }
+.meter { font-size: 0.8125rem; }
+.meter-name, .meter-count { display: block; }
+.meter-name { color: var(--ink-soft); }
+.meter-count { font-weight: 700; }
+.meter-bar { display: block; height: 4px; background: var(--mist); margin-top: 0.3rem; }
+.meter-bar span { display: block; height: 100%; background: var(--harbor); }
+.meter.over .meter-count { color: var(--brick); }
+.meter.over .meter-bar span { background: var(--brick); }
+
+.small {
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--harbor);
+  background: var(--sheet);
+  border: 1px solid #8a979d;
+  border-radius: 3px;
+  padding: 0.4rem 0.7rem;
+  min-height: 2.25rem;
+  cursor: pointer;
+}
+.small:hover:not(:disabled) { background: #e6efee; color: var(--harbor-deep); }
+.small:disabled { color: var(--ink-soft); background: var(--paper); border-color: var(--mist); cursor: default; }
+.small.remove { color: var(--brick); }
+.small.remove:hover { background: #f6e9e8; color: var(--brick); }
+
+.blocks { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: 0.5rem; }
+.block { background: var(--sheet); border: 1px solid var(--mist); border-left: 4px solid var(--mist); }
+.block.is-open { border-left-color: var(--brass); }
+.block-head { display: flex; align-items: stretch; }
+.block-open {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0.6rem 0.75rem;
+  cursor: pointer;
+}
+.block-open:hover { background: #eef3f2; }
+.block-kind { font-weight: 700; font-size: 0.9375rem; }
+.block-sum { color: var(--ink-soft); font-size: 0.875rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.block-sum.empty { color: var(--brick); }
+.block-pics { display: flex; gap: 0.25rem; }
+.block-pics img { display: block; height: 2rem; width: auto; }
+.block-move { display: flex; align-items: center; gap: 0.25rem; padding-right: 0.5rem; }
+.block-move .small { padding: 0.4rem 0.6rem; }
+.block-body { border-top: 1px solid var(--mist); padding: 1rem; display: grid; gap: 1rem; }
+.block-body .hint { font-size: 0.8125rem; }
+.block-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; margin: 0; }
+.block-body > .small { justify-self: start; }
+
+.row-line { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
+.row-line input { min-width: 0; }
+.row-pic { border-bottom: 1px solid var(--mist); padding-bottom: 1rem; }
+.pic { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+.pic > div:last-child { flex: 1 1 14rem; min-width: 0; }
+.pic input[type="file"] { max-width: 100%; }
+.pic-frame {
+  width: 7rem;
+  height: 7rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  border: 1px dashed #8a979d;
+}
+.pic-frame.single { width: 9.35rem; height: 7rem; }
+.pic-frame.banner { width: 13.5rem; height: 6rem; }
+.pic-frame.over { border: 2px solid var(--brass); }
+.pic-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pic-note { margin: 0.35rem 0 0; color: var(--brick); font-weight: 700; font-size: 0.875rem; }
+.pic-about { margin-top: 0.75rem; font-size: 0.875rem; gap: 0.35rem; }
+
+.palette { background: #e6efee; padding: 0.75rem 1rem 1rem; }
+.palette-title { margin: 0 0 0.5rem; font-weight: 700; font-size: 0.9375rem; }
+.palette-choices { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.undo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: #efe3c4; padding: 0.5rem 0.75rem; }
+.ed-tools { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+#ed-status { margin-top: 0.5rem; }
+
+.preview h2 { margin-top: 0; }
+.phone { border: 10px solid var(--ink); border-radius: 22px; background: var(--sheet); max-width: 23.75rem; }
+.page-phone { display: flex; flex-direction: column; height: 42rem; max-height: calc(100vh - 7rem); min-height: 26rem; overflow: hidden; background: #160c29; margin-bottom: 0.5rem; }
+.app-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px 8px; }
+.app-bar p { margin: 0; line-height: 1.35; }
+.app-bar strong { display: block; color: #f3e5ab; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; }
+.app-bar span { color: #b39a72; font-size: 11px; }
+.app-bar .app-close { color: #ffffff; font-size: 18px; }
+.app-page { flex: 1; overflow-y: auto; background: #efe6d3; }
+.app-buttons { display: flex; gap: 8px; overflow-x: auto; padding: 8px 12px 12px; }
+.app-buttons span { flex: none; background: #9c27b0; color: #ffffff; font-size: 14px; font-weight: 700; border-radius: 6px; padding: 10px 16px; }
+
+.house-listing { padding: 18px 16px 28px; font-family: Georgia, "Times New Roman", var(--serif); font-size: 16px; line-height: 1.5; color: #0e100f; overflow-wrap: anywhere; }
+.page-block { cursor: pointer; }
+.page-block:hover { outline: 1px dashed #b39a72; outline-offset: 4px; }
+.page-block.is-open { outline: 2px solid var(--brass); outline-offset: 4px; }
+.house-listing h1, .house-listing h2, .house-listing h3 { font-family: inherit; letter-spacing: 0; }
+.house-listing .house-hero { margin: 0 0 14px; }
+.house-hero-img, .house-img { display: block; width: 100%; height: auto; border: 1px solid #4a4136; }
+.house-listing .house-title { font-size: 26px; line-height: 1.2; margin: 14px 0 4px; color: #0e100f; letter-spacing: 0.3px; }
+.house-listing .house-subtitle { font-size: 15px; margin: 0 0 10px; color: #7c766a; font-style: italic; }
+.house-listing .house-h { font-size: 20px; line-height: 1.25; margin: 20px 0 8px; color: #2b2720; border-bottom: 2px solid #b39a72; padding-bottom: 3px; }
+.house-listing .house-h3 { font-size: 17px; line-height: 1.3; margin: 16px 0 6px; color: #2b2720; }
+.house-listing .house-p { margin: 0 0 12px; }
+.house-listing .house-figure { margin: 0 0 14px; }
+.house-figcaption { font-size: 13px; color: #7c766a; margin-top: 4px; font-style: italic; text-align: center; }
+.house-img-row { display: flex; gap: 8px; margin: 0 0 14px; }
+.house-img-row .house-figure { flex: 1; min-width: 0; margin: 0; }
+.house-promo { background: #f6efe0; border-left: 4px solid #1e6e68; padding: 12px 14px; margin: 0 0 14px; }
+.house-listing .house-promo h3 { margin: 0 0 4px; font-size: 17px; color: #1e6e68; }
+.house-promo p { margin: 0; color: #2b2720; }
+.house-quote { margin: 0 0 14px; padding: 6px 0 6px 14px; border-left: 3px solid #b39a72; color: #4a4136; font-style: italic; }
+.house-quote p { margin: 1em 0; }
+.house-quote cite { display: block; margin-top: 6px; font-size: 13px; color: #7c766a; font-style: normal; }
+.house-list { margin: 0 0 14px; padding-left: 22px; }
+.house-list li { margin: 0 0 5px; }
+.house-hours { list-style: none; margin: 0 0 14px; padding: 0; }
+.house-hours li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dotted #b39a72; padding: 5px 0; }
+.house-hours-day { color: #2b2720; font-weight: bold; }
+.house-hours-time { color: #4a4136; }
+.house-hr { border: 0; border-top: 1px solid #4a4136; margin: 18px 0; }
+.house-spacer-sm { height: 8px; }
+.house-spacer-md { height: 18px; }
+.house-spacer-lg { height: 32px; }
+
+@media (max-width: 30rem) {
+  .block-open { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+  .phone { border-width: 6px; }
+}
+
+.thread { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 0.75rem; }
+.msg { padding: 0.75rem 1rem; max-width: 30rem; border: 1px solid var(--mist); background: var(--sheet); }
+.msg.us { border-left: 4px solid var(--harbor); margin-left: 2rem; }
+.msg.them { border-left: 4px solid var(--mist); }
+.msg p { margin: 0; }
+.msg .who { font-size: 0.8125rem; color: var(--ink-soft); margin-bottom: 0.25rem; }
+
+.keys { padding-left: 1.2rem; }
+
+.mails { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 1rem; }
+.mail { background: var(--sheet); border: 1px solid var(--mist); padding: 1rem 1.25rem; }
+.mail .from { font-size: 0.8125rem; color: var(--ink-soft); margin: 0; }
+.mail h2 { margin: 0.25rem 0 0.5rem; font-size: 1.125rem; }
+.mail p:last-child { margin: 0; }
+.code { font-family: "DejaVu Sans Mono", monospace; letter-spacing: 0.08em; font-weight: 700; }
+
+@media (max-width: 30rem) {
+  h1 { font-size: 1.6rem; }
+  .facts { grid-template-columns: 1fr; gap: 0 0; }
+  .facts dd { margin-bottom: 0.5rem; }
+  .msg.us { margin-left: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto; transition: none; animation: none; }
+}
+
+.search.compact { margin-top: 0; margin-bottom: 2rem; padding: 1rem 1.25rem; }
+@media (min-width: 40rem) {
+  .search.compact { grid-template-columns: 1fr auto; align-items: end; max-width: none; }
+}
+.map { margin: 0 0 1.5rem; }
+.map svg { display: block; width: 100%; height: auto; border: 1px solid var(--mist); }
+.map .land { fill: #e7ece9; }
+.map .water { fill: #b9cfd1; }
+.map .street { fill: none; stroke: #ffffff; stroke-width: 6; stroke-linecap: round; }
+.map .street.major { stroke-width: 10; }
+.map .pin path { fill: var(--brick); stroke: #ffffff; stroke-width: 2; }
+.map .pin circle { fill: #ffffff; }
+.map figcaption { font-size: 0.8125rem; color: var(--ink-soft); margin-top: 0.4rem; }
+
+.done { margin: 0 0 1rem; padding: 0.75rem 1rem; background: var(--sheet); border-left: 4px solid var(--harbor); }
+.done p { margin: 0 0 0.4rem; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="proto" role="note">This is a demo of a page that is not available yet. The shop is made up, and nothing you type or choose is sent anywhere.</div>
+  <header class="site">
+    <div class="wrap wide bar">
+      <div class="mark">
+        <span class="mark-name">Your business in the guide</span>
+        <span class="mark-sub">Katrina's Mystic Visitors Guide</span>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap wide">
+
+    <h1>Build your own page in the guide</h1>
+    <p class="lede">Try it with Example Candle Works, a shop we made up. Change the words, put in your own pictures, move the blocks. The phone shows your page as the app would.</p>
+    <p class="lede">This page is not available yet. It will be a paid addition. Your basic listing in the guide stays free.</p>
+    <noscript><p class="problem">The page editor needs JavaScript. Turn it on in your browser and load this page again.</p></noscript>
+
+    <div class="editor" id="page-editor">
+      <div class="ed-work">
+        <p class="ed-jump"><a href="#pv-title">See your page</a></p>
+        <div class="meters" id="meters" aria-label="How much of your page is used"></div>
+
+        <h2 id="blocks-title">Your blocks</h2>
+        <p class="hint">Open a block to change it, or press a part of the page in the preview. The arrows move a block up or down.</p>
+        <ol class="blocks" id="blocks" aria-labelledby="blocks-title"></ol>
+        <div id="palette-end"></div>
+        <p class="live" id="ed-status" role="status"></p>
+
+        <h2>Buttons under your page</h2>
+        <p>The buttons for website, reservations, orders, phone and email come from the facts about your business. The page itself has no links.</p>
+
+        <form id="send-form">
+          <div id="send-problems" role="alert"></div>
+          <button class="btn" type="submit">Send for review</button>
+        </form>
+
+        <div class="aside">
+          <h2>Start over</h2>
+          <p class="hint">Your changes and any picture you choose stay in this browser tab. They are gone when you close or reload the page.</p>
+          <p class="ed-tools">
+            <button class="btn quiet" type="button" id="start-empty">Start with an empty page</button>
+            <button class="btn quiet" type="button" id="show-example">Show the example page</button>
+          </p>
+        </div>
+      </div>
+
+      <section class="preview" aria-labelledby="pv-title">
+        <h2 id="pv-title">Your page in the app</h2>
+        <div class="phone page-phone">
+          <div class="app-bar">
+            <p><strong>Sponsored</strong><span>Listing as of June 2026</span></p>
+            <span class="app-close" aria-hidden="true">✕</span>
+          </div>
+          <div class="app-page" id="app-page" tabindex="0" role="region" aria-label="Preview of your page"></div>
+          <div class="app-buttons" id="app-buttons" aria-label="Buttons under your page"></div>
+        </div>
+        <p class="hint">The label and the date line at the top are ours and always show. The buttons in the preview don't open.</p>
+      </section>
+    </div>
+
+  </main>
+  <footer class="site">
+    <div class="wrap wide">
+      <p>Every listing in the guide is free. A business may add depth to its own card; payment never changes where or how often a place appears.</p>
+      <p>Destructive AI Gurus, LLC · <!--email_off-->contact@destructiveaigurus.com<!--email_on--> · <a href="/privacy/">Privacy Policy</a></p>
+    </div>
+  </footer>
+  <script>
+'use strict';
+var Hours = (function () {
+  var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  var DAY = '(' + DAYS.join('|') + ')';
+  var TIME = '(\\d{1,2})(?::(\\d\\d))? (am|pm)';
+  var LINE = new RegExp('^' + DAY + '(?: (?:to|and) ' + DAY + ')? (closed|' + TIME + ' to ' + TIME + ')$');
+
+  function show(time) {
+    var h = Number(time.slice(0, 2));
+    var m = time.slice(3, 5);
+    return (h % 12 || 12) + (m === '00' ? '' : ':' + m) + (h < 12 ? ' am' : ' pm');
+  }
+  function store(h, m, half) {
+    var hour = Number(h) % 12 + (half === 'pm' ? 12 : 0);
+    return String(hour).padStart(2, '0') + ':' + (m || '00');
+  }
+  function write(days, note) {
+    var said = days.map(function (d) { return !d ? '' : (d === 'closed' ? d : show(d.open) + ' to ' + show(d.close)); });
+    var lines = [];
+    for (var i = 0; i < 7; i += 1) {
+      if (!said[i]) { continue; }
+      var last = i;
+      while (last < 6 && said[last + 1] === said[i]) { last += 1; }
+      var name = DAYS[i] + (last === i ? '' : (last === i + 1 ? ' and ' : ' to ') + DAYS[last]);
+      lines.push(name + ' ' + said[i]);
+      i = last;
+    }
+    if (note.trim()) { lines.push(note.trim()); }
+    return lines.join('\n');
+  }
+  function read(text) {
+    var days = [null, null, null, null, null, null, null];
+    var rest = [];
+    text.split(/\r?\n/).forEach(function (line) {
+      var hit = LINE.exec(line.trim());
+      if (!hit) { if (line.trim()) { rest.push(line.trim()); } return; }
+      for (var i = DAYS.indexOf(hit[1]); i <= DAYS.indexOf(hit[2] || hit[1]); i += 1) {
+        days[i] = hit[3] === 'closed' ? 'closed' : { open: store(hit[4], hit[5], hit[6]), close: store(hit[7], hit[8], hit[9]) };
+      }
+    });
+    return { days: days, note: rest.join(' ') };
+  }
+  function rows(text) {
+    return text.split(/\r?\n/).filter(function (line) { return line.trim(); }).map(function (line) {
+      var hit = LINE.exec(line.trim());
+      return hit
+        ? { label: line.trim().slice(0, -hit[3].length).trim(), value: hit[3] }
+        : { label: line.trim(), value: '' };
+    });
+  }
+  return { write: write, read: read, rows: rows };
+}());
+
+document.addEventListener('DOMContentLoaded', function () {
+  var root = document.getElementById('page-editor');
+  if (!root) { return; }
+
+  var LIMITS = {
+    pictures: 10,
+    blocks: 60,
+    rowPictures: 3,
+    listItems: 20,
+    hoursRows: 14,
+    textChars: 8000,
+    pictureBytes: 384 * 1024,
+    decodedPixels: 60 * 1024 * 1024,
+    bannerSize: { w: 1152, h: 512, quality: 0.70 },
+    pictureSize: { w: 720, h: 540, quality: 0.65 },
+    rowPictureSize: { w: 256, h: 256, quality: 0.65 }
+  };
+
+  var LABELS = {
+    HERO: 'Hero / banner', HEADING: 'Heading', TEXT: 'Text', IMAGE: 'Picture',
+    IMAGE_ROW: 'Picture row', PROMO: 'Callout', QUOTE: 'Quote', LIST: 'List',
+    HOURS: 'Hours', DIVIDER: 'Divider', SPACER: 'Spacer'
+  };
+  var TYPES = Object.keys(LABELS);
+
+  var BUTTONS = ['Website', 'Reserve', 'Order', 'Call', 'Email', 'Directions'];
+
+  var FACT_HOURS = 'Mon closed\nTue to Sat 10 am to 6 pm\nSun 12 pm to 5 pm\nWorkshops need a place booked ahead';
+  function hoursRows() { return Hours.rows(FACT_HOURS).slice(0, LIMITS.hoursRows); }
+  var bannerPicture = '';
+
+  var blocks = [];
+  var openId = null;
+  var addAfter = null;
+  var removed = null;
+  var nextId = 1;
+
+  var listEl = document.getElementById('blocks');
+  var paletteEnd = document.getElementById('palette-end');
+  var pageEl = document.getElementById('app-page');
+  var metersEl = document.getElementById('meters');
+  var statusEl = document.getElementById('ed-status');
+  var problemsEl = document.getElementById('send-problems');
+
+  function el(tag, props, kids) {
+    var node = document.createElement(tag);
+    Object.keys(props || {}).forEach(function (key) {
+      var value = props[key];
+      if (value === undefined || value === null || value === false) { return; }
+      if (key === 'text') { node.textContent = value; }
+      else if (key === 'on') { Object.keys(value).forEach(function (n) { node.addEventListener(n, value[n]); }); }
+      else if (key in node && typeof value !== 'string') { node[key] = value; }
+      else { node.setAttribute(key, value); }
+    });
+    (kids || []).forEach(function (kid) { if (kid) { node.appendChild(kid); } });
+    return node;
+  }
+  function say(text) { statusEl.textContent = text; }
+  function indexOf(id) { return blocks.findIndex(function (b) { return b.id === id; }); }
+  function byId(id) { return blocks[indexOf(id)]; }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+
+  function newBlock(type, props) {
+    var empty = {
+      HERO: { title: '', subtitle: '' },
+      HEADING: { text: '', level: 2 },
+      TEXT: { text: '' },
+      IMAGE: { caption: '' },
+      IMAGE_ROW: { images: [{}, {}] },
+      PROMO: { heading: '', body: '' },
+      QUOTE: { text: '', attribution: '' },
+      LIST: { items: [''], ordered: false },
+      HOURS: {},
+      DIVIDER: {},
+      SPACER: { size: 'md' }
+    }[type];
+    return { id: 'b' + (nextId++), type: type, props: props || empty };
+  }
+
+  function holders(block) {
+    if (block.type === 'IMAGE') { return [block.props]; }
+    if (block.type === 'IMAGE_ROW') { return block.props.images; }
+    return [];
+  }
+  function countPictures() {
+    var count = 0;
+    blocks.forEach(function (b) {
+      count += holders(b).filter(function (h) { return h.imageSrc; }).length;
+    });
+    return count;
+  }
+
+  function rich(text) {
+    var out = document.createDocumentFragment();
+    function plain(parent, value) {
+      value.split(/\r?\n/).forEach(function (line, i) {
+        if (i) { parent.appendChild(document.createElement('br')); }
+        if (line) { parent.appendChild(document.createTextNode(line)); }
+      });
+    }
+    var mark = /\*\*([^*]+?)\*\*|\*([^*]+?)\*/g;
+    var from = 0;
+    var hit;
+    while ((hit = mark.exec(text)) !== null) {
+      plain(out, text.slice(from, hit.index));
+      var node = document.createElement(hit[1] !== undefined ? 'strong' : 'em');
+      plain(node, hit[1] !== undefined ? hit[1] : hit[2]);
+      out.appendChild(node);
+      from = hit.index + hit[0].length;
+    }
+    plain(out, text.slice(from));
+    return out;
+  }
+  function richEl(tag, cls, text) {
+    var node = el(tag, { 'class': cls });
+    node.appendChild(rich(text || ''));
+    return node;
+  }
+  function figure(holder) {
+    if (!holder.imageSrc) { return null; }
+    return el('figure', { 'class': 'house-figure' }, [
+      el('img', { 'class': 'house-img', src: holder.imageSrc, alt: holder.caption || '' }),
+      holder.caption ? el('figcaption', { 'class': 'house-figcaption', text: holder.caption }) : null
+    ]);
+  }
+  function drawBlock(block) {
+    var p = block.props;
+    switch (block.type) {
+      case 'HERO':
+        return [
+          bannerPicture ? el('figure', { 'class': 'house-hero' }, [
+            el('img', { 'class': 'house-hero-img', src: bannerPicture, alt: p.title || '' })]) : null,
+          p.title ? el('h1', { 'class': 'house-title', text: p.title }) : null,
+          p.subtitle ? el('p', { 'class': 'house-subtitle', text: p.subtitle }) : null
+        ];
+      case 'HEADING':
+        return [Number(p.level) === 3
+          ? el('h3', { 'class': 'house-h3', text: p.text })
+          : el('h2', { 'class': 'house-h', text: p.text })];
+      case 'TEXT':
+        return [richEl('p', 'house-p', p.text)];
+      case 'IMAGE':
+        return [figure(p)];
+      case 'IMAGE_ROW':
+        var figures = p.images.map(figure).filter(Boolean);
+        return [figures.length ? el('div', { 'class': 'house-img-row' }, figures) : null];
+      case 'PROMO':
+        return [el('div', { 'class': 'house-promo' }, [el('h3', { text: p.heading }), richEl('p', null, p.body)])];
+      case 'QUOTE':
+        return [el('blockquote', { 'class': 'house-quote' }, [
+          richEl('p', null, p.text), p.attribution ? el('cite', { text: p.attribution }) : null])];
+      case 'LIST':
+        return [el(p.ordered ? 'ol' : 'ul', { 'class': 'house-list' },
+          p.items.map(function (item) { return el('li', { text: item }); }))];
+      case 'HOURS':
+        return [el('ul', { 'class': 'house-hours' }, hoursRows().map(function (row) {
+          return el('li', {}, [
+            el('span', { 'class': 'house-hours-day', text: row.label }),
+            el('span', { 'class': 'house-hours-time', text: row.value })]);
+        }))];
+      case 'DIVIDER':
+        return [el('hr', { 'class': 'house-hr' })];
+      case 'SPACER':
+        return [el('div', { 'class': 'house-spacer house-spacer-' + p.size })];
+      default:
+        return [];
+    }
+  }
+  function drawInto(wrap, block) {
+    wrap.replaceChildren();
+    drawBlock(block).forEach(function (node) { if (node) { wrap.appendChild(node); } });
+    wrap.classList.toggle('is-open', block.id === openId);
+  }
+  function drawPage() {
+    pageEl.replaceChildren();
+    var listing = el('div', { 'class': 'house-listing' });
+    blocks.forEach(function (block) {
+      var wrap = el('div', { 'class': 'page-block', 'data-block': block.id });
+      drawInto(wrap, block);
+      listing.appendChild(wrap);
+    });
+    if (!blocks.length) { listing.appendChild(el('p', { 'class': 'house-subtitle', text: 'Your page is empty.' })); }
+    pageEl.appendChild(listing);
+    drawMeters();
+  }
+  function pagePart(id) { return pageEl.querySelector('[data-block="' + id + '"]'); }
+  function showPart(id) {
+    var part = pagePart(id);
+    if (!part) { return; }
+    var top = part.getBoundingClientRect().top - pageEl.getBoundingClientRect().top;
+    if (top < 0 || top > pageEl.clientHeight - 80) { pageEl.scrollTop += top - 40; }
+  }
+
+  function countText() {
+    return Array.from(pageEl.querySelectorAll('.page-block'))
+      .filter(function (part) { return part.firstChild; })
+      .map(function (part) { return part.textContent; })
+      .join(' ').replace(/\s+/g, ' ').trim().length;
+  }
+  function usage() {
+    return [
+      { name: 'Pictures', used: countPictures(), limit: LIMITS.pictures },
+      { name: 'Blocks', used: blocks.length, limit: LIMITS.blocks },
+      { name: 'Characters', used: countText(), limit: LIMITS.textChars }
+    ];
+  }
+  function drawMeters() {
+    metersEl.replaceChildren();
+    usage().forEach(function (row) {
+      var over = row.used > row.limit;
+      var bar = el('span', { 'class': 'meter-bar', 'aria-hidden': 'true' }, [el('span', {})]);
+      bar.firstChild.style.width = Math.min(100, Math.round(100 * row.used / row.limit)) + '%';
+      metersEl.appendChild(el('div', { 'class': 'meter' + (over ? ' over' : '') }, [
+        el('span', { 'class': 'meter-name', text: row.name }),
+        el('span', { 'class': 'meter-count', text: row.used.toLocaleString('en-US') + ' of ' + row.limit.toLocaleString('en-US') }),
+        bar
+      ]));
+    });
+  }
+
+  function kindOf(bytes) {
+    if (bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF) { return 'jpeg'; }
+    if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47) { return 'png'; }
+    var text = String.fromCharCode.apply(null, bytes);
+    if (text.slice(0, 4) === 'RIFF' && text.slice(8, 12) === 'WEBP') { return 'webp'; }
+    if (/^ftyp(heic|heix|hevc|mif1|msf1)/.test(text.slice(4, 12))) { return 'heic'; }
+    return 'other';
+  }
+  function encode(source, width, height, size) {
+    var canvas = document.createElement('canvas');
+    canvas.width = size.w;
+    canvas.height = size.h;
+    var ctx = canvas.getContext('2d');
+    var scale = Math.max(size.w / width, size.h / height);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, size.w, size.h);
+    ctx.drawImage(source, (size.w - width * scale) / 2, (size.h - height * scale) / 2, width * scale, height * scale);
+    return canvas.toDataURL('image/webp', size.quality);
+  }
+  function readPicture(file, size) {
+    return file.slice(0, 12).arrayBuffer().then(function (buffer) {
+      var kind = kindOf(new Uint8Array(buffer));
+      if (kind === 'heic') { throw new Error('This is an iPhone HEIC picture. Save it as JPEG, then choose it again.'); }
+      if (kind === 'other') { throw new Error('This file is not a picture we can use. Choose a JPEG, PNG or WebP.'); }
+      return createImageBitmap(file, { imageOrientation: 'from-image' }).catch(function () {
+        throw new Error('This picture could not be opened. It may be damaged. Try another one.');
+      });
+    }).then(function (bitmap) {
+      if (bitmap.width * bitmap.height > LIMITS.decodedPixels) {
+        throw new Error('This picture is too large. Save a smaller copy, then choose it again.');
+      }
+      var src = encode(bitmap, bitmap.width, bitmap.height, size);
+      bitmap.close();
+      if (src.length * 0.75 > LIMITS.pictureBytes) {
+        throw new Error('This picture stays too large after we make it smaller. Try another one.');
+      }
+      return src;
+    });
+  }
+
+  function changed(block) {
+    var part = pagePart(block.id);
+    if (part) { drawInto(part, block); }
+    drawMeters();
+    var card = listEl.querySelector('[data-card="' + block.id + '"]');
+    if (card) { fillSummary(card.querySelector('.block-sum'), block); }
+  }
+  function field(block, holder, key, label, opts) {
+    var id = block.id + '-' + key + (opts && opts.n !== undefined ? '-' + opts.n : '');
+    var input = el(opts && opts.rows ? 'textarea' : 'input', { id: id });
+    if (opts && opts.rows) { input.rows = opts.rows; } else { input.type = 'text'; }
+    input.value = holder[key] || '';
+    input.addEventListener('input', function () { holder[key] = input.value; changed(block); });
+    return el('div', { 'class': 'field' }, [
+      el('label', { 'for': id, text: label }), input,
+      opts && opts.hint ? el('p', { 'class': 'hint', text: opts.hint }) : null
+    ]);
+  }
+  function choice(block, holder, key, label, options) {
+    var id = block.id + '-' + key;
+    var select = el('select', { id: id }, options.map(function (o) { return el('option', { value: String(o[0]), text: o[1] }); }));
+    select.value = String(holder[key]);
+    select.addEventListener('change', function () { holder[key] = select.value; changed(block); });
+    return el('div', { 'class': 'field' }, [el('label', { 'for': id, text: label }), select]);
+  }
+  function smallButton(text, label, act, off) {
+    return el('button', { type: 'button', 'class': 'small', text: text, 'aria-label': label, disabled: !!off, on: { click: act } });
+  }
+
+  function pictureFrame(cls, src, take, note) {
+    var frame = el('div', { 'class': ('pic-frame ' + cls).trim(), tabindex: '0', role: 'group', 'aria-label': 'Drop or paste a picture here' });
+    frame.takeFrom = function (data) {
+      var file = Array.from(data.files)[0];
+      if (file) { take(file); }
+      else { note.textContent = 'That did not bring a picture file. Save the picture first, then choose the file.'; }
+    };
+    frame.appendChild(src ? el('img', { src: src, alt: '' }) : el('span', { text: 'Drop or paste a picture here' }));
+    frame.addEventListener('dragover', function (event) { event.preventDefault(); frame.classList.add('over'); });
+    frame.addEventListener('dragleave', function () { frame.classList.remove('over'); });
+    frame.addEventListener('drop', function (event) {
+      event.preventDefault();
+      frame.classList.remove('over');
+      frame.takeFrom(event.dataTransfer);
+    });
+    return frame;
+  }
+  function pasteFrame() {
+    var pressed = document.activeElement && document.activeElement.closest('.pic-frame');
+    if (pressed && pressed.takeFrom) { return pressed; }
+    var frames = Array.from(listEl.querySelectorAll('.block.is-open .pic-frame')).filter(function (f) { return f.takeFrom; });
+    return frames.find(function (f) { return !f.querySelector('img'); }) || (frames.length === 1 ? frames[0] : null);
+  }
+  document.addEventListener('paste', function (event) {
+    var data = event.clipboardData;
+    if (!data || !data.files.length) { return; }
+    var typing = event.target.closest && event.target.closest('input, textarea');
+    if (typing && data.types.indexOf('text/plain') >= 0) { return; } // a copy that is both: text into a text field
+    event.preventDefault();
+    var frame = pasteFrame();
+    if (frame) { frame.takeFrom(data); return; }
+    say(listEl.querySelector('.block.is-open .pic-frame')
+      ? 'Press the picture you want to change, then paste again.'
+      : 'Add or open a picture block first, then paste again.');
+  });
+  ['dragover', 'drop'].forEach(function (name) {
+    document.addEventListener(name, function (event) {
+      if (event.defaultPrevented || !event.dataTransfer || event.dataTransfer.types.indexOf('Files') < 0) { return; }
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'none';
+      if (name === 'drop') { say('Drop the picture on a picture frame.'); }
+    });
+  });
+
+  function pictureField(block, holder, n) {
+    var inRow = block.type === 'IMAGE_ROW';
+    var size = inRow ? LIMITS.rowPictureSize : LIMITS.pictureSize;
+    var id = block.id + '-file-' + n;
+    var note = el('p', { 'class': 'pic-note', role: 'alert' });
+    var frame = pictureFrame(inRow ? '' : 'single', holder.imageSrc, take, note);
+
+    function take(file) {
+      if (!file) { return; }
+      if (!holder.imageSrc && countPictures() >= LIMITS.pictures) {
+        note.textContent = 'All ' + LIMITS.pictures + ' pictures are used. Remove one first.';
+        return;
+      }
+      note.textContent = '';
+      readPicture(file, size).then(function (src) {
+        holder.imageSrc = src;
+        holder.about = {};
+        redraw();
+        say('Picture added. Answer the questions about it.');
+      }).catch(function (error) { note.textContent = error.message; });
+    }
+    var input = el('input', { id: id, type: 'file', accept: 'image/jpeg,image/png,image/webp',
+      on: { change: function () { take(input.files[0]); } } });
+    var name = inRow ? 'Picture ' + (n + 1) : 'Picture';
+    var kids = [
+      el('label', { 'for': id, text: name }),
+      el('div', { 'class': 'pic' }, [frame, el('div', {}, [
+        input,
+        el('p', { 'class': 'hint', text: 'JPEG, PNG or WebP. Choose a file, or drop or paste a picture on the frame. We cut it to ' + size.w + ' by ' + size.h + ' pixels from the middle.' }),
+        note
+      ])])
+    ];
+    if (holder.imageSrc) {
+      holder.about = holder.about || {};
+      kids.push(el('fieldset', { 'class': 'pic-about' }, [el('legend', { text: 'About this picture' })].concat([
+        ['owns', 'I own this picture, or hold a licence to use it'],
+        ['people', 'People can be seen in it'],
+        ['release', 'I hold a release from each person who can be seen'],
+        ['ai', 'It was made with AI']
+      ].map(function (q) {
+        var box = el('input', { id: id + '-' + q[0], type: 'checkbox', checked: !!holder.about[q[0]] });
+        box.addEventListener('change', function () { holder.about[q[0]] = box.checked; });
+        return el('div', { 'class': 'field check' }, [box, el('label', { 'for': id + '-' + q[0], text: q[1] })]);
+      })).concat([el('p', { 'class': 'hint', text: 'No children in any picture.' })])));
+    }
+    return el('div', { 'class': 'field' }, kids);
+  }
+
+  var bannerNote = el('p', { 'class': 'pic-note', role: 'alert' });
+  function takeBanner(file) {
+    bannerNote.textContent = '';
+    readPicture(file, LIMITS.bannerSize).then(function (src) {
+      bannerPicture = src;
+      redraw();
+      say('Banner photo changed.');
+    }).catch(function (error) { bannerNote.textContent = error.message; });
+  }
+  function bannerFrame() { return pictureFrame('banner', bannerPicture, takeBanner, bannerNote); }
+  function bannerChoice(block) {
+    var id = block.id + '-banner';
+    var input = el('input', { id: id, type: 'file', accept: 'image/jpeg,image/png,image/webp', on: { change: function () {
+      if (input.files[0]) { takeBanner(input.files[0]); }
+    } } });
+    return el('div', {}, [
+      el('label', { 'for': id, text: 'Banner photo' }), input,
+      el('p', { 'class': 'hint', text: 'JPEG, PNG or WebP. Choose a file, or drop or paste a picture on the frame. We cut it to ' + LIMITS.bannerSize.w + ' by ' + LIMITS.bannerSize.h + ' pixels from the middle.' }),
+      bannerNote
+    ]);
+  }
+
+  function rows(block, items, key, limit, draw, blank, addText) {
+    var kids = items.map(function (item, i) {
+      return el('div', { 'class': 'row-line' }, draw(item, i).concat([
+        smallButton('✕', 'Remove line ' + (i + 1), function () {
+          items.splice(i, 1);
+          redraw();
+          focusIn(block.id, '.row-add');
+        })
+      ]));
+    });
+    kids.push(el('button', { type: 'button', 'class': 'small row-add', text: addText, disabled: items.length >= limit, on: { click: function () {
+      items.push(blank());
+      redraw();
+      var inputs = listEl.querySelectorAll('[data-card="' + block.id + '"] .row-line');
+      inputs[inputs.length - 1].querySelector('input').focus();
+    } } }));
+    return el('div', { 'class': 'field' }, kids);
+  }
+
+  function fieldsFor(block) {
+    var p = block.props;
+    switch (block.type) {
+      case 'HERO':
+        return [
+          el('div', { 'class': 'pic' }, [
+            bannerFrame(),
+            bannerChoice(block)
+          ]),
+          field(block, p, 'title', 'Title'), field(block, p, 'subtitle', 'Subtitle')
+        ];
+      case 'HEADING':
+        return [field(block, p, 'text', 'Heading text'), choice(block, p, 'level', 'Size', [[2, 'Section'], [3, 'Sub-heading']])];
+      case 'TEXT':
+        return [field(block, p, 'text', 'Text', { rows: 6, hint: 'Write **bold** for bold and *italic* for italic.' })];
+      case 'IMAGE':
+        return [pictureField(block, p, 0), field(block, p, 'caption', 'Caption (optional)')];
+      case 'IMAGE_ROW':
+        return p.images.map(function (holder, i) {
+          return el('div', { 'class': 'row-pic' }, [pictureField(block, holder, i),
+            p.images.length > 1 ? el('button', { type: 'button', 'class': 'small', text: 'Remove picture ' + (i + 1), on: { click: function () {
+              p.images.splice(i, 1);
+              redraw();
+              focusIn(block.id, '.block-open');
+            } } }) : null]);
+        }).concat([el('button', { type: 'button', 'class': 'small', text: 'Add a picture to the row',
+          disabled: p.images.length >= LIMITS.rowPictures, on: { click: function () {
+            p.images.push({});
+            redraw();
+            var files = listEl.querySelectorAll('[data-card="' + block.id + '"] input[type="file"]');
+            files[files.length - 1].focus();
+          } } })]);
+      case 'PROMO':
+        return [field(block, p, 'heading', 'Callout heading'), field(block, p, 'body', 'Callout text', { rows: 3 })];
+      case 'QUOTE':
+        return [field(block, p, 'text', 'Quote', { rows: 3, hint: 'For your own words. No reviews, and nothing a customer said.' }), field(block, p, 'attribution', 'Who said it (optional)')];
+      case 'LIST':
+        var ordered = el('input', { id: block.id + '-ordered', type: 'checkbox', checked: !!p.ordered });
+        ordered.addEventListener('change', function () { p.ordered = ordered.checked; changed(block); });
+        return [
+          el('div', { 'class': 'field check' }, [ordered, el('label', { 'for': block.id + '-ordered', text: 'Numbered list' })]),
+          rows(block, p.items, 'items', LIMITS.listItems, function (item, i) {
+            var input = el('input', { type: 'text', 'aria-label': 'Line ' + (i + 1) });
+            input.value = item;
+            input.addEventListener('input', function () { p.items[i] = input.value; changed(block); });
+            return [input];
+          }, function () { return ''; }, 'Add a line')
+        ];
+      case 'HOURS':
+        return [el('p', { 'class': 'hint', text: 'You give your hours once, with the facts about your business. This block shows them.' })];
+      case 'DIVIDER':
+        return [el('p', { 'class': 'hint', text: 'A line between two parts of your page.' })];
+      case 'SPACER':
+        return [choice(block, p, 'size', 'Space', [['sm', 'Small'], ['md', 'Medium'], ['lg', 'Large']])];
+      default:
+        return [];
+    }
+  }
+
+  function summary(block) {
+    var p = block.props;
+    switch (block.type) {
+      case 'HERO': return p.title;
+      case 'HEADING': case 'TEXT': case 'QUOTE': return p.text;
+      case 'IMAGE': return p.caption || (p.imageSrc ? 'No caption' : '');
+      case 'IMAGE_ROW': return plural(holders(block).filter(function (h) { return h.imageSrc; }).length, 'picture', 'pictures');
+      case 'PROMO': return p.heading || p.body;
+      case 'LIST': return p.items.filter(Boolean).join(', ');
+      case 'HOURS': return hoursRows().map(function (r) { return (r.label + ' ' + r.value).trim(); }).filter(Boolean).join(', ');
+      case 'SPACER': return { sm: 'Small', md: 'Medium', lg: 'Large' }[p.size];
+      default: return ' ';
+    }
+  }
+  function fillSummary(node, block) {
+    var text = summary(block);
+    node.textContent = text ? text.replace(/\*+/g, '') : 'Empty';
+    node.classList.toggle('empty', !text);
+  }
+  function palette(after) {
+    var full = blocks.length >= LIMITS.blocks;
+    var noPictures = countPictures() >= LIMITS.pictures;
+    var hasBanner = blocks.some(function (b) { return b.type === 'HERO'; });
+    return el('div', { 'class': 'palette' }, [
+      el('p', { 'class': 'palette-title', text: after ? 'Add a block here' : 'Add a block at the end' }),
+      el('div', { 'class': 'palette-choices' }, TYPES.map(function (type) {
+        var off = full || (type === 'HERO' && hasBanner) || (noPictures && (type === 'IMAGE' || type === 'IMAGE_ROW'));
+        return el('button', { type: 'button', 'class': 'small', text: LABELS[type], disabled: off, on: { click: function () { add(type, after); } } });
+      })),
+      hasBanner ? el('p', { 'class': 'hint', text: 'A page has one banner.' + (noPictures ? ' All ' + LIMITS.pictures + ' pictures are used.' : '') }) : null
+    ]);
+  }
+  function card(block, i) {
+    var isOpen = block.id === openId;
+    var name = LABELS[block.type];
+    var sum = el('span', { 'class': 'block-sum' });
+    fillSummary(sum, block);
+    var pics = block.type === 'HERO' ? [{ imageSrc: bannerPicture }] : holders(block).filter(function (h) { return h.imageSrc; });
+    var item = el('li', { 'class': 'block' + (isOpen ? ' is-open' : ''), 'data-card': block.id }, [
+      el('div', { 'class': 'block-head' }, [
+        el('button', { type: 'button', 'class': 'block-open', 'aria-expanded': String(isOpen), on: { click: function () { open(isOpen ? null : block.id); } } }, [
+          el('span', { 'class': 'block-kind', text: name }), sum,
+          pics.length ? el('span', { 'class': 'block-pics' }, pics.map(function (h) { return el('img', { src: h.imageSrc, alt: '' }); })) : null
+        ]),
+        el('div', { 'class': 'block-move' }, [
+          el('button', { type: 'button', 'class': 'small up', text: '↑', 'aria-label': 'Move ' + name + ' up', disabled: i === 0, on: { click: function () { move(block.id, -1); } } }),
+          el('button', { type: 'button', 'class': 'small down', text: '↓', 'aria-label': 'Move ' + name + ' down', disabled: i === blocks.length - 1, on: { click: function () { move(block.id, 1); } } })
+        ])
+      ]),
+      isOpen ? el('div', { 'class': 'block-body' }, fieldsFor(block).concat([
+        el('p', { 'class': 'block-foot' }, [
+          el('button', { type: 'button', 'class': 'small', text: 'Add a block below', 'aria-expanded': String(addAfter === block.id), on: { click: function () {
+            addAfter = addAfter === block.id ? null : block.id;
+            redraw();
+            if (addAfter) { listEl.querySelector('.palette button:not(:disabled)').focus(); }
+          } } }),
+          el('button', { type: 'button', 'class': 'small remove', text: 'Remove this block', on: { click: function () { remove(block.id); } } })
+        ])
+      ])) : null,
+      addAfter === block.id ? palette(block.id) : null
+    ]);
+    return item;
+  }
+  function undoRow() {
+    return el('li', { 'class': 'undo' }, [
+      el('span', { text: removed.text }),
+      el('button', { type: 'button', 'class': 'small', text: 'Undo', on: { click: undo } })
+    ]);
+  }
+  function drawList() {
+    listEl.replaceChildren();
+    blocks.forEach(function (block, i) {
+      if (removed && removed.at === i) { listEl.appendChild(undoRow()); }
+      listEl.appendChild(card(block, i));
+    });
+    if (removed && removed.at >= blocks.length) { listEl.appendChild(undoRow()); }
+    paletteEnd.replaceChildren(palette(null));
+  }
+  function redraw() { drawList(); drawPage(); }
+  function focusIn(id, selector) {
+    var node = listEl.querySelector('[data-card="' + id + '"] ' + selector);
+    if (node) { node.focus(); }
+  }
+
+  function open(id) {
+    openId = id;
+    addAfter = null;
+    redraw();
+    if (id) { showPart(id); focusIn(id, '.block-open'); }
+  }
+  function add(type, after) {
+    var block = newBlock(type);
+    var at = after ? indexOf(after) + 1 : blocks.length;
+    removed = null;
+    blocks.splice(at, 0, block);
+    openId = block.id;
+    addAfter = null;
+    redraw();
+    showPart(block.id);
+    say(LABELS[type] + ' added.');
+    var first = listEl.querySelector('[data-card="' + block.id + '"] .block-body').querySelector('input, textarea, select, button');
+    if (first) { first.focus(); }
+  }
+  function move(id, by) {
+    var from = indexOf(id);
+    var to = from + by;
+    if (to < 0 || to >= blocks.length) { return; }
+    removed = null;
+    blocks.splice(to, 0, blocks.splice(from, 1)[0]);
+    redraw();
+    showPart(id);
+    say(LABELS[byId(id).type] + ' is now block ' + (to + 1) + ' of ' + blocks.length + '.');
+    focusIn(id, by < 0 ? '.up:not(:disabled)' : '.down:not(:disabled)');
+    if (!listEl.contains(document.activeElement)) { focusIn(id, by < 0 ? '.down' : '.up'); }
+  }
+  function remove(id) {
+    var at = indexOf(id);
+    var name = LABELS[blocks[at].type];
+    replace(blocks.filter(function (b) { return b.id !== id; }), name + ' removed.', at);
+  }
+  function replace(list, text, at) {
+    removed = { blocks: blocks, text: text, at: at };
+    blocks = list;
+    openId = null;
+    addAfter = null;
+    problemsEl.replaceChildren();
+    redraw();
+    say(text);
+    var back = listEl.querySelector('.undo button');
+    if (back) { back.focus(); }
+  }
+  function undo() {
+    blocks = removed.blocks;
+    removed = null;
+    redraw();
+    say('Put back.');
+    var first = listEl.querySelector('.block-open');
+    if (first) { first.focus(); }
+  }
+
+  pageEl.addEventListener('click', function (event) {
+    var part = event.target.closest('[data-block]');
+    if (!part) { return; }
+    open(part.getAttribute('data-block'));
+    listEl.querySelector('.is-open').scrollIntoView({ block: 'nearest' });
+  });
+
+  function problems() {
+    var found = [];
+    if (!blocks.length) { found.push({ text: 'Your page is empty. Add a block first.' }); }
+    usage().forEach(function (row) {
+      if (row.used > row.limit) { found.push({ text: row.name + ': ' + row.used.toLocaleString('en-US') + ' used, ' + row.limit.toLocaleString('en-US') + ' allowed.' }); }
+    });
+    blocks.forEach(function (block, i) {
+      var name = 'Block ' + (i + 1) + ', ' + LABELS[block.type];
+      var pics = holders(block);
+      if (pics.some(function (h) { return !h.imageSrc; })) {
+        found.push({ id: block.id, text: name + ': a picture is missing.' });
+      } else if (block.type !== 'HERO' && !pics.length && !summary(block)) {
+        found.push({ id: block.id, text: name + ': it is empty.' });
+      }
+      if (pics.some(function (h) { return h.imageSrc && !(h.about && h.about.owns); })) {
+        found.push({ id: block.id, text: name + ': tell us you own the picture or hold a licence to use it.' });
+      }
+      if (pics.some(function (h) { return h.imageSrc && h.about && h.about.people && !h.about.release; })) {
+        found.push({ id: block.id, text: name + ': people can be seen in the picture. We need a release from each of them, or another picture.' });
+      }
+    });
+    return found;
+  }
+  document.getElementById('send-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var found = problems();
+    problemsEl.replaceChildren();
+    if (!found.length) {
+      problemsEl.appendChild(el('div', { 'class': 'done' }, [
+        el('p', { text: 'Your page is ready to send. This is a demo, so nothing was sent.' }),
+        el('p', { text: 'When the real page opens, a person on our side reads everything first. After our yes, it goes into the app with a later update. We do not promise a date.' })
+      ]));
+      return;
+    }
+    problemsEl.appendChild(el('div', { 'class': 'problem' }, [
+      el('p', { text: 'Not sent yet. ' + plural(found.length, 'thing', 'things') + ' to fix:' }),
+      el('ul', {}, found.map(function (item) {
+        return el('li', {}, [item.id
+          ? el('button', { type: 'button', 'class': 'as-link', text: item.text, on: { click: function () {
+            open(item.id);
+            listEl.querySelector('.is-open').scrollIntoView({ block: 'nearest' });
+          } } })
+          : el('span', { text: item.text })]);
+      }))
+    ]));
+  });
+
+  function drawCandles(size, look) {
+    var canvas = document.createElement('canvas');
+    canvas.width = size.w;
+    canvas.height = size.h;
+    var ctx = canvas.getContext('2d');
+    var table = size.h * 0.78;
+    ctx.fillStyle = look.wall;
+    ctx.fillRect(0, 0, size.w, size.h);
+    ctx.fillStyle = look.table;
+    ctx.fillRect(0, table, size.w, size.h - table);
+    look.candles.forEach(function (c, i) {
+      var w = size.h * c[1];
+      var h = size.h * c[2];
+      var x = size.w * (i + 0.5) / look.candles.length - w / 2;
+      var base = table + size.h * 0.06;
+      var flame = base - h - size.h * 0.09;
+      var glow = ctx.createRadialGradient(x + w / 2, flame, 0, x + w / 2, flame, size.h * 0.3);
+      glow.addColorStop(0, 'rgba(255, 224, 150, 0.75)');
+      glow.addColorStop(1, 'rgba(255, 224, 150, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, size.w, table);
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+      ctx.beginPath();
+      ctx.ellipse(x + w / 2, base, w * 0.62, size.h * 0.02, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = c[0];
+      ctx.fillRect(x, base - h, w, h);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
+      ctx.fillRect(x + w * 0.12, base - h, w * 0.14, h);
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.12)';
+      ctx.fillRect(x + w * 0.8, base - h, w * 0.2, h);
+      ctx.fillStyle = '#3a2c22';
+      ctx.fillRect(x + w / 2 - size.h * 0.006, base - h - size.h * 0.05, size.h * 0.012, size.h * 0.05);
+      ctx.fillStyle = '#ffd36b';
+      ctx.beginPath();
+      ctx.ellipse(x + w / 2, flame, size.h * 0.022, size.h * 0.05, 0, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    return canvas.toDataURL('image/webp', size.quality);
+  }
+  function sample(wall, table, candles, caption, size) {
+    return {
+      imageSrc: drawCandles(size || LIMITS.rowPictureSize, { wall: wall, table: table, candles: candles }),
+      caption: caption,
+      about: { owns: true }
+    };
+  }
+  function examplePage() {
+    var cream = '#efe0c0', rust = '#a5502f', sage = '#7f9270', plum = '#6f4a63', navy = '#38506a', honey = '#d9a441';
+    var banner = sample('#4a3a3a', '#7a5638', [[cream, .15, .3], [rust, .17, .46], [honey, .14, .24], [cream, .19, .54], [sage, .15, .36], [plum, .17, .48], [cream, .14, .26]], '', LIMITS.bannerSize);
+    bannerPicture = banner.imageSrc;
+    var single = LIMITS.pictureSize;
+    var B = newBlock;
+    return [
+      B('HERO', { title: 'Example Candle Works', subtitle: 'Hand-poured candles since 2019' }),
+      B('TEXT', { text: 'Small-batch candles poured in our back room. *Join a Saturday workshop* and pour your own.' }),
+      B('HEADING', { text: 'On the shelf', level: 2 }),
+      B('IMAGE_ROW', { images: [
+        sample('#d9cbb2', '#8a6442', [[rust, .34, .5]], 'Cinnamon'),
+        sample('#cfd6cc', '#8a6442', [[sage, .34, .5]], 'Sage'),
+        sample('#d8ccd6', '#8a6442', [[plum, .34, .5]], 'Plum')] }),
+      B('IMAGE_ROW', { images: [
+        sample('#c9d3da', '#6d553f', [[navy, .34, .5]], 'Harbor'),
+        sample('#eadcb8', '#6d553f', [[honey, .34, .5]], 'Honey'),
+        sample('#e2dccf', '#6d553f', [[cream, .34, .5]], 'Plain')] }),
+      B('HEADING', { text: 'Saturday workshop', level: 2 }),
+      B('IMAGE', sample('#5b4a44', '#8a6442', [[cream, .18, .3], [honey, .2, .44], [rust, .18, .34]], 'Three candles from one workshop', single)),
+      B('LIST', { items: ['Pick a scent', 'Pour your own candle', 'Take it home the same day'], ordered: true }),
+      B('PROMO', { heading: 'The workshop table', body: 'Eight seats by the window, **every Saturday**.' }),
+      B('QUOTE', { text: 'I still trim every wick by hand.', attribution: 'The owner of Example Candle Works' }),
+      B('IMAGE', sample('#36454a', '#6d553f', [[sage, .16, .28], [cream, .16, .46], [plum, .16, .36], [honey, .16, .24]], 'The back room', single)),
+      B('DIVIDER'),
+      B('HEADING', { text: 'When we are open', level: 3 }),
+      B('HOURS')
+    ];
+  }
+
+  document.getElementById('start-empty').addEventListener('click', function () { replace([], 'Page emptied.', 0); });
+  document.getElementById('show-example').addEventListener('click', function () { replace(examplePage(), 'Example page shown.', 0); });
+  BUTTONS.forEach(function (name) { document.getElementById('app-buttons').appendChild(el('span', { text: name })); });
+
+  blocks = examplePage();
+  redraw();
+});
+
+  </script>
+</body>
+</html>
