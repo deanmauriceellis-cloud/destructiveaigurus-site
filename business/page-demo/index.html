@@ -277,6 +277,7 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
 .row-line { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
 .row-line input { min-width: 0; }
 .row-pic { border-bottom: 1px solid var(--mist); padding-bottom: 1rem; }
+.row-pic > * + * { margin-top: 1rem; }
 .pic { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
 .pic > div:last-child { flex: 1 1 14rem; min-width: 0; }
 .pic input[type="file"] { max-width: 100%; }
@@ -641,7 +642,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function figure(holder) {
     if (!holder.imageSrc) { return null; }
     return el('figure', { 'class': 'house-figure' }, [
-      el('img', { 'class': 'house-img', src: holder.imageSrc, alt: holder.caption || '' }),
+      el('img', { 'class': 'house-img', src: holder.imageSrc, alt: holder.alt || holder.caption || '' }),
       holder.caption ? el('figcaption', { 'class': 'house-figcaption', text: holder.caption }) : null
     ]);
   }
@@ -902,6 +903,14 @@ document.addEventListener('DOMContentLoaded', function () {
     return el('div', { 'class': 'field' }, kids);
   }
 
+  function pictureWords(block, holder, n) {
+    return [
+      field(block, holder, 'caption', 'Caption (optional)', { n: n }),
+      field(block, holder, 'alt', 'Describe the image', { n: n, hint: n ? '' :
+        'For those who cannot see the picture, the phone reads these words. If the box is empty, the caption is read aloud.' })
+    ];
+  }
+
   var bannerNote = el('p', { 'class': 'pic-note', role: 'alert' });
   function takeBanner(file) {
     bannerNote.textContent = '';
@@ -959,15 +968,15 @@ document.addEventListener('DOMContentLoaded', function () {
       case 'TEXT':
         return [field(block, p, 'text', 'Text', { rows: 6, hint: 'Write **bold** for bold and *italic* for italic.' })];
       case 'IMAGE':
-        return [pictureField(block, p, 0), field(block, p, 'caption', 'Caption (optional)')];
+        return [pictureField(block, p, 0)].concat(pictureWords(block, p));
       case 'IMAGE_ROW':
         return p.images.map(function (holder, i) {
-          return el('div', { 'class': 'row-pic' }, [pictureField(block, holder, i),
+          return el('div', { 'class': 'row-pic' }, [pictureField(block, holder, i)].concat(pictureWords(block, holder, i), [
             p.images.length > 1 ? el('button', { type: 'button', 'class': 'small', text: 'Remove picture ' + (i + 1), on: { click: function () {
               p.images.splice(i, 1);
               redraw();
               focusIn(block.id, '.block-open');
-            } } }) : null]);
+            } } }) : null]));
         }).concat([el('button', { type: 'button', 'class': 'small', text: 'Add a picture to the row',
           disabled: p.images.length >= LIMITS.rowPictures, on: { click: function () {
             p.images.push({});
